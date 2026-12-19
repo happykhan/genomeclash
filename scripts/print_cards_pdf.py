@@ -522,6 +522,9 @@ def main() -> int:
     if args.split:
         for number, group in enumerate(groups, 1):
             build_pdf(group, output.with_name(f"genome-clash-deck-{number}.pdf"), True)
+        # All changes from the first 54-card edition are on the second sheets.
+        replacements = [row for group in groups for row in group[COLS * ROWS:]]
+        build_pdf(replacements, output.with_name("genome-clash-clinical-update.pdf"), True)
     if args.press:
         build_press(rows, Path(args.press))
     print(f"Wrote PDF to {args.output}")

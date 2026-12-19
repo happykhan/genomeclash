@@ -44,7 +44,16 @@ function load(n: number): Session {
     const saved = JSON.parse(localStorage.getItem(storageFor(n)) || "null");
     // The original 34 cards retain their indices. Finish the current draw pile
     // before shuffling in the expansion.
-    const original = cards.slice(0, 34).map(c => c.assembly_accession).join(",");
+    const original = decks[0].slice(0, 34).filter(c => !n || c.deck === n)
+      .map(c => c.assembly_accession).join(",");
+    // The clinical edition replaces only the expansion slots. Keep scores
+    // and draw order, but don't show a past result against a replacement.
+    if (saved?.solo && saved.version !== version &&
+        saved.version?.startsWith(`${keys.join(",")}:${original},`) &&
+        saved.version.split(":")[1].split(",").length === cards.length) {
+      delete saved.solo.stat;
+      saved.version = version;
+    }
     if (!n && saved?.solo && [original, `${keys.join(",")}:${original}`].includes(saved.version)) {
       if (saved.version === original) delete saved.solo.stat;
       saved.version = version;

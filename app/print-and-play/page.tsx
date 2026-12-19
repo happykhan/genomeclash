@@ -3,15 +3,15 @@ export default function PrintAndPlayPage() {
     <section className="about">
       <h1>Print and Play</h1>
       <p>
-        Choose one deck of 18 cards or mix all 54. Each deck fills two double-sided A4 sheets.
+        Choose one clinical microbiology deck of 18 cards or mix all 54. Each deck fills two double-sided A4 sheets.
         The number on the front helps you sort the cards after a game. All backs are identical.
       </p>
       <h2 className="howto-heading">Choose a deck</h2>
       <ul className="deck-files">
         {[
-          ["Thermus aquaticus", "Prochlorococcus marinus"],
-          ["Myxococcus xanthus", "Lactococcus lactis"],
-          ["Deinococcus radiodurans", "Geobacter sulfurreducens"],
+          ["Staphylococcus epidermidis", "Streptococcus agalactiae"],
+          ["Streptococcus pyogenes", "Proteus mirabilis"],
+          ["Moraxella catarrhalis", "Enterococcus faecalis"],
         ].map(([a, b], i) => (
           <li key={a}>
             <a href={`/print/genome-clash-deck-${i + 1}.pdf`} download>Deck {i + 1} PDF</a>
@@ -25,6 +25,11 @@ export default function PrintAndPlayPage() {
         </a>
       </p>
       <h2 className="howto-heading">Print at home</h2>
+      <p>
+        Already printed the previous three 18-card decks? Keep the first sheet of each and
+        replace the second with the <a href="/print/genome-clash-clinical-update.pdf" download>
+          clinical update PDF (3 sheets)</a>. It includes 20 new cards and seven returning cards.
+      </p>
       <p>
         Print double-sided at 100% scale and flip on the long edge. Each four-page deck
         alternates fronts and backs. Check alignment on the first sheet, then cut along the
