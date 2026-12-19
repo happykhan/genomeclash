@@ -1,141 +1,100 @@
 "use client";
 
-import { useMemo } from "react";
-
-type MetricGroup = {
-  key: string;
-  metrics: ReadonlyArray<{ key: string; label: string }>;
-};
-
-type GramIndicator = {
-  symbol: string;
-  label: string;
-  key: "positive" | "negative" | "neutral";
-};
-
-type GenomeRow = {
-  species: string;
-  species_ani?: string;
-  assembly_accession?: string;
-  release_date?: string;
-  phylum?: string;
-  gram_stain?: string;
-  genome_size_mb: number;
-  total_cdss: number;
-  pseudogenes: number;
-  trna?: number;
-  gc_content_pct: number;
-  is_elements_per_mb: number;
-  factoid?: string;
-  strain?: string;
-  display_strain_name?: string;
-  display_species?: string;
-  who_priority?: boolean | string;
-};
-
-function formatMetric(value: number | string | undefined) {
-  if (value === undefined || value === null) return "N/A";
-  if (typeof value === "string") return value;
-  if (Number.isInteger(value)) return value.toString();
-  return value.toFixed(2);
-}
-
-function buildGramIndicator(gramStain?: string): GramIndicator {
-  const value = (gramStain || "").toLowerCase();
-  if (value.includes("positive")) return { symbol: "Gram +", label: "Gram-positive", key: "positive" };
-  if (value.includes("negative")) return { symbol: "Gram −", label: "Gram-negative", key: "negative" };
-  if (value.includes("no cell wall") || value.includes("acid-fast")) {
-    return { symbol: "Atypical", label: gramStain || "Atypical", key: "neutral" };
-  }
-  return { symbol: "Unknown", label: gramStain || "Unknown", key: "neutral" };
-}
-
-function normalizePhylumClass(phylum?: string) {
-  const value = (phylum || "unknown")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-  return `phylum-${value || "unknown"}`;
-}
+import { useRef, useState } from "react";
+import { Card, Stat, display, keys, nameOf, rule, stats } from "../game";
 
 export default function GenomeCard({
-  current,
-  metricGroups,
+  card,
+  onPlay,
+  selected,
 }: {
-  current: GenomeRow | undefined;
-  metricGroups: ReadonlyArray<MetricGroup>;
+  card: Card;
+  onPlay?: (key: Stat) => void;
+  selected?: Stat;
 }) {
-  const cardHeader = useMemo(() => {
-    if (!current) return "Loading genomes…";
-    return current.display_species || current.species_ani || current.species;
-  }, [current]);
-
-  const isLongName = useMemo(() => {
-    return cardHeader.length >= 25;
-  }, [cardHeader]);
-
-  const phylumLabel = useMemo(() => {
-    if (!current?.phylum) return "Unknown phylum";
-    return current.phylum;
-  }, [current]);
-
-  const gramIndicator = useMemo(() => buildGramIndicator(current?.gram_stain), [current]);
-
-  const phylumClass = useMemo(() => normalizePhylumClass(current?.phylum), [current]);
-
-  const strainLabel = useMemo(() => {
-    if (!current) return "";
-    return current.display_strain_name || current.strain || "";
-  }, [current]);
-
-  const isWhoPriority = useMemo(() => {
-    if (!current?.who_priority) return false;
-    if (typeof current.who_priority === "boolean") return current.who_priority;
-    return current.who_priority.toString().toLowerCase() === "true";
-  }, [current]);
-
-  const factoidText = current?.factoid || "Factoid coming soon.";
-  const isLongFactoid = factoidText.length > 70;
-
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [key, setKey] = useState<Stat>(keys[0]);
+  const gram = card.gram_stain?.toLowerCase() || "";
+  const group = gram.includes("positive")
+    ? "positive"
+    : gram.includes("negative")
+      ? "negative"
+      : "neutral";
+  const strain = card.display_strain_name || card.strain;
   return (
-    <div className="card" role="article" aria-label="Genome card">
-      <div className={`card-frame gram-${gramIndicator.key}`}>
-        {isWhoPriority ? <span className="who-star" aria-label="WHO priority pathogen">★</span> : null}
+    <article className="card" aria-label={nameOf(card)}>
+      <div className={`card-frame gram-${group}`}>
         <div className="card-title">
           <div className="card-title__meta">
-            <span className="gram-indicator" aria-label={gramIndicator.label} title={gramIndicator.label}>
-              {gramIndicator.symbol}
-            </span>            
-            <span className={`phylum-badge ${phylumClass}`}>{phylumLabel}</span>
+            <span className="gram-indicator">
+              {group === "neutral"
+                ? card.gram_stain || "Unknown"
+                : group === "positive"
+                  ? "Gram +"
+                  : "Gram −"}
+            </span>
+            <span className={`phylum-badge phylum-${card.phylum?.toLowerCase()}`}>{card.phylum}</span>
+            {String(card.who_priority) === "true" && <small>★ WHO priority</small>}
           </div>
-          <h2 style={isLongName ? { fontSize: "1.45rem" } : undefined}>{cardHeader}</h2>
+          <h2>{nameOf(card)}</h2>
           <p>
-            {current?.assembly_accession ?? "Reference genome"}
-            {strainLabel ? ` • ${strainLabel}` : ""}
+            {card.assembly_accession}
+            {strain && ` · ${strain}`}
           </p>
         </div>
-
         <div className="card-metrics">
-          {current ? (
-            metricGroups.map((group) => (
-              <div className="metric-group" key={group.key}>
-                {group.metrics.map((metric) => (
-                  <div className="metric" key={metric.key}>
-                    <span>{metric.label}</span>
-                    <strong>{formatMetric((current as Record<string, unknown>)[metric.key] as number | string)}</strong>
-                  </div>
-                ))}
-              </div>
-            ))
-          ) : (
-            <p className="metric-loading">Loading metrics…</p>
+          {keys.map((k) => (
+            <button
+              type="button"
+              key={k}
+              className={`metric ${selected === k ? "picked" : ""}`}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setKey(k);
+                dialog.current?.showModal();
+              }}
+            >
+              <span>
+                {stats[k][0]}
+                {k === "release_date" && <small> · oldest</small>}
+              </span>
+              <strong>{display(card, k)}</strong>
+              <b aria-hidden="true">{onPlay ? "›" : "ⓘ"}</b>
+            </button>
+          ))}
+        </div>
+        {card.factoid && (
+          <>
+            <div className="card-factoid">{card.factoid}</div>
+            <details key={card.assembly_accession} className="compact-fact">
+              <summary>Card fact</summary>
+              {card.factoid}
+            </details>
+          </>
+        )}
+      </div>
+      <dialog ref={dialog} aria-labelledby="definition">
+        <h2 id="definition">{stats[key][0]}</h2>
+        <p>{stats[key][1]}</p>
+        <p>
+          <i>{nameOf(card)}</i>: <strong>{display(card, key)}</strong>
+        </p>
+        <p>{rule(key)}.</p>
+        <div className="actions">
+          <button onClick={() => dialog.current?.close()}>{onPlay ? "Go back" : "Close"}</button>
+          {onPlay && (
+            <button
+              className="next"
+              onClick={() => {
+                dialog.current?.close();
+                onPlay(key);
+              }}
+            >
+              Play this stat
+            </button>
           )}
         </div>
-
-        <div className="card-factoid" style={isLongFactoid ? { fontSize: "0.82rem" } : undefined}>
-          <p>{factoidText}</p>
-        </div>
-      </div>
-    </div>
+      </dialog>
+    </article>
   );
 }

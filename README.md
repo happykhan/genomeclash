@@ -9,7 +9,7 @@ Genome Clash is a browser-based, educational genomics card game. It turns bacter
 ## Architecture (short)
 - **Taxid summary**: `scripts/taxid_reference_table.py` reads `taxids` and resolves each taxid to a reference genome accession + metadata (summary only).
 - **Data pipeline**: `scripts/genome_metrics.py` downloads each referenced assembly, computes metrics from sequence + annotation files, and emits a single JSON/CSV table.
-- **Web app**: A small Next.js app reads the JSON dataset and renders one genome card at a time with “Next” interaction plus an About page.
+- **Web app**: Next.js bundles the JSON deck at build time. Solo and two-phone matches save progress locally. The deck explorer supports search, side-by-side comparison and stat definitions.
 - **Print & play**: `scripts/print_cards_pdf.py` builds a ready-to-print PDF of all cards (A4, standard 2.5\" × 3.5\" size).
 - **Curation**: `data/curation.csv` provides optional display overrides and factoids keyed by assembly accession.
 
@@ -71,11 +71,11 @@ The PDF generator expects these font files to match the web UI typography:
 
 ### 6) Balance analysis
 
-```bash
-npm run balance -- --input public/data/genomes.json --out-dir data/balance
-```
-
-This writes CSV summaries (win rates, card strength, correlations, rarity) plus plots.
+Open `/deck` and sort by highest win rate. Each card faces every other card on each stat.
+The rate is wins divided by all comparisons, including ties. The game uses displayed
+precision and rewards earlier release dates. The computer randomly samples two stats
+and chooses whichever gives its card more wins against the full deck.
+Run `npm test` with Node 24 to check these rules and match progression.
 
 ## Data outputs
 
@@ -96,7 +96,7 @@ Plus additional metadata when available (assembly accession, taxonomy id, assemb
 
 ## Notes
 - The IS element count is estimated from annotations using a transparent heuristic (mobile element features or transposase/insertion-sequence keywords). See `scripts/genome_metrics.py` for details.
-- The sample dataset in `public/data/genomes.json` is a placeholder schema example and should be replaced by the generated output.
+- Rebuild the app after changing `public/data/genomes.json`.
 
 ## Local files
 - Taxid summary: `scripts/taxid_reference_table.py`

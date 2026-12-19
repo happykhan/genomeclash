@@ -23,9 +23,9 @@ export default function AboutPage() {
       <div className="about-rules">
         <h2>Quick Rules</h2>
         <ul>
-          <li>2 players: open the site separately or use the print-and-play deck.</li>
+          <li>Play solo, on two phones or with the print-and-play deck.</li>
           <li>Each player draws one card; one player chooses a stat to compare.</li>
-          <li>Higher value wins the round (most oldest release date wins).</li>
+          <li>Higher value wins, except the oldest release date wins. Ties score no points.</li>
           <li>Winner scores 1 point; both players draw new cards.</li>
           <li>N/A counts as the lowest value. First to 10 points wins.</li>
         </ul>

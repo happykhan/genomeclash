@@ -1,48 +1,36 @@
+import Link from "next/link";
+
 export default function HowToPlayPage() {
   return (
     <section className="about">
-      <h1>How to Play</h1>
-
-      <h2 className="howto-heading">Set-up</h2>
+      <h1>How to play</h1>
       <p>
-        Genome Clash is played with 2 players. Each player opens the game in their own web browser,
-        or creates a physical deck using the{" "}
-        <a href="/print/genome-clash-cards.pdf">print-and-play PDF</a>.
+        First to 10 points wins. Take turns choosing one stat before revealing your cards. Higher values
+        win, except for release dates: the oldest wins. A missing value (N/A) loses to any known value.
       </p>
-
-      <h2 className="howto-heading">Draw cards</h2>
+      <h2 className="howto-heading">Solo</h2>
       <p>
-        Each player draws one genome card from their deck.
+        You go first. Tap a stat to read its definition, then confirm your choice. On its turn the
+        computer samples two stats at random and picks the one that beats more cards in the full deck. It
+        only sees its own card. Reveal its choice to score.
       </p>
-
-      <h2 className="howto-heading">Choose a stat</h2>
+      <h2 className="howto-heading">Two phones</h2>
       <p>
-        One player chooses a genome statistic from their card and announces it. Both players then
-        compare that stat on their cards.
+        Choose Two phones on each device and start a new match together. Decide who calls first. Read
+        your values aloud. Each person records the result from their own perspective. The phones keep
+        separate scores. Use Undo to correct the last round.
       </p>
-
-      <h2 className="howto-heading">Compare values</h2>
+      <h2 className="howto-heading">Scoring</h2>
       <p>
-        The player with the higher value for the chosen stat wins the round.
+        The winner earns one point. Equal displayed values, including two missing values, are a tie.
+        Nobody scores on a tie. Discard both cards, switch callers and draw again. Reshuffle when there
+        aren’t enough cards left. Solo uses one shared deck; phones shuffle independently.
       </p>
+      <h2 className="howto-heading">Explore or print</h2>
       <p>
-        For release dates, the most oldest date wins.
-      </p>
-
-      <h2 className="howto-heading">Score points</h2>
-      <p>
-        The winner scores one point. Both players discard their cards and draw new ones.
-      </p>
-
-      <h2 className="howto-heading">Missing values</h2>
-      <p>
-        If a card shows <strong>N/A</strong> for a stat, treat it as the lowest possible value for
-        that comparison.
-      </p>
-
-      <h2 className="howto-heading">Winning the game</h2>
-      <p>
-        The first player to reach 10 points wins the game.
+        In the <Link href="/deck">deck explorer</Link>, tap stats to learn without playing. A star marks
+        WHO priority pathogens. For tabletop play, <Link href="/print-and-play">print the deck</Link>,
+        deal one card to each player per round and keep score on paper.
       </p>
     </section>
   );
