@@ -1,6 +1,6 @@
 # Genome Clash
 
-[![Vercel Deploy](https://vercelbadge.vercel.app/api/happykhan/genomeclash)](https://genomeclash.vercel.app)
+[Play Genome Clash](https://genomeclash.happykhan.com)
 ![Node](https://img.shields.io/badge/node-%3E%3D20-339933?logo=node.js&logoColor=white)
 ![Pixi](https://img.shields.io/badge/pixi-enabled-4c1?logo=conda-forge&logoColor=white)
 
@@ -12,6 +12,13 @@ Genome Clash is a browser-based, educational genomics card game. It turns bacter
 - **Web app**: A small Next.js app reads the JSON dataset and renders one genome card at a time with “Next” interaction plus an About page.
 - **Print & play**: `scripts/print_cards_pdf.py` builds a ready-to-print PDF of all cards (A4, standard 2.5\" × 3.5\" size).
 - **Curation**: `data/curation.csv` provides optional display overrides and factoids keyed by assembly accession.
+
+## Cloudflare deployment
+
+Use Node 24 and a shell that supports POSIX environment variables. Run `npm ci`,
+then `npx wrangler@4.176.0 login` if needed. Run `npm run deploy` to export
+the site to `out/` and publish it to the production Cloudflare Pages project.
+This is a manual deployment; pushing to GitHub does not publish.
 
 ## Quick start
 

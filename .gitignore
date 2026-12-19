@@ -4,6 +4,8 @@ __pycache__/
 *$py.class
 .genome_cache/
 .next/
+out/
+.wrangler/
 node_modules/
 
 # C extensions

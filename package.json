@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "deploy": "STATIC_EXPORT=1 next build && npx --yes wrangler@4.176.0 pages deploy out --project-name genomeclash --branch main",
     "start": "next start",
     "lint": "next lint",
     "taxid-summary": "pixi run taxid-summary",
