@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import cards from "../../public/data/genomes.json";
+import DeckSelect, { decks } from "../components/DeckSelect";
 import GenomeCard from "../components/GenomeCard";
 import { balance, Card, compare, display, keys, nameOf, stats } from "../game";
 
-const ranking = balance(cards);
-const alphabetic = [...ranking].sort((a, b) => nameOf(a.card).localeCompare(nameOf(b.card)));
+const rankings = decks.map((cards) => {
+  const ranking = balance(cards);
+  const alphabetic = [...ranking].sort((a, b) => nameOf(a.card).localeCompare(nameOf(b.card)));
+  return { ranking, alphabetic };
+});
 const percent = (n: number) => `${(100 * n).toFixed(1)}%`;
 const formerNames: Record<string, string> = {
   Bacillota: "Firmicutes",
@@ -18,12 +21,15 @@ const formerNames: Record<string, string> = {
 function deckLabel(card: Card) {
   const name = nameOf(card);
   const strain = card.display_strain_name || card.strain;
-  return strain && cards.some((other) => other !== card && nameOf(other) === name)
+  return strain && decks[0].some((other) => other !== card && nameOf(other) === name)
     ? `${name} · ${strain}`
     : name;
 }
 
 export default function Deck() {
+  const [number, setNumber] = useState(0);
+  const cards = decks[number];
+  const { ranking, alphabetic } = rankings[number];
   const [query, setQuery] = useState("");
   const [ranked, setRanked] = useState(false);
   const [current, setCurrent] = useState(alphabetic[0]);
@@ -43,7 +49,15 @@ export default function Deck() {
   return (
     <section className="explorer">
       <div className="catalog">
-        <h1>Explore the deck</h1>
+        <div className="catalog-heading">
+          <h1>Explore</h1>
+          <DeckSelect value={number} onChange={(n) => {
+            setNumber(n);
+            setCurrent(rankings[n].alphabetic[0]);
+            setAgainst("");
+            setQuery("");
+          }} />
+        </div>
         <input
           type="search"
           aria-label="Search the deck"

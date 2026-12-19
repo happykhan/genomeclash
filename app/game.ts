@@ -39,6 +39,7 @@ export const stats = {
 export type Stat = keyof typeof stats;
 export const keys = Object.keys(stats) as Stat[];
 export type Card = Record<Stat, number | string | null> & {
+  deck: number;
   species: string;
   species_ani?: string | null;
   display_species?: string | null;

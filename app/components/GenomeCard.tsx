@@ -35,6 +35,7 @@ export default function GenomeCard({
             </span>
             <span className={`phylum-badge phylum-${card.phylum?.toLowerCase()}`}>{card.phylum}</span>
             {String(card.who_priority) === "true" && <small>★ WHO priority</small>}
+            <span className="deck-number">Deck {card.deck}</span>
           </div>
           <h2>{nameOf(card)}</h2>
           <p>

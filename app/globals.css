@@ -416,6 +416,24 @@ summary:hover {
   margin: 20px 0 6px;
 }
 
+.deck-files {
+  list-style: none;
+  padding: 0;
+}
+.deck-files li {
+  display: flex;
+  align-items: baseline;
+  gap: 0 18px;
+  flex-wrap: wrap;
+  padding: 8px 0;
+  border-bottom: 1px solid #12202a33;
+  font-size: 0.95rem;
+}
+.deck-files a {
+  font: 700 1rem/44px var(--font-display), sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .download-link {
   display: inline-block;
   background: var(--accent);
@@ -480,8 +498,35 @@ table {
   display: flex;
   border-bottom: 2px solid #17232f22;
 }
+.catalog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.catalog-heading h1 {
+  margin: 0;
+}
+.deck-number {
+  margin-left: auto;
+  font: 700 0.72rem var(--font-display), sans-serif;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+select.deck-select {
+  width: auto;
+  padding: 4px 6px;
+  font-size: 0.86rem;
+}
+.modes .deck-select {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+}
 .modes button {
-  flex: 1;
+  flex: 1 auto;
+  padding-inline: 4px;
+  white-space: nowrap;
 }
 .modes [aria-pressed="true"] {
   box-shadow: 0 3px var(--accent-dark);
@@ -817,7 +862,9 @@ caption {
   .game {
     gap: 2px;
   }
-  .modes button {
+  .modes button,
+  .modes .deck-select {
     min-height: 36px;
+    font-size: 0.81rem;
   }
 }

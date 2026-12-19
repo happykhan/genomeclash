@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import cards from "../public/data/genomes.json";
+import DeckSelect, { decks } from "./components/DeckSelect";
 import GenomeCard from "./components/GenomeCard";
 import {
   Match,
@@ -22,35 +22,39 @@ import {
 
 type Session = { mode: Mode; solo: Match; pair: Match; undo?: Match };
 const storageKey = "genome-clash-v1";
-const legacyVersion = cards.map((c) => c.assembly_accession).join(",");
-const version = `${keys.join(",")}:${legacyVersion}`;
+const storageFor = (n: number) => n ? `${storageKey}-deck-${n}` : storageKey;
+const versionFor = (n: number) => `${keys.join(",")}:${decks[n].map(c => c.assembly_accession).join(",")}`;
 
-function valid(m: Match, mode: Mode) {
+function valid(m: Match, mode: Mode, size: number) {
   return (
     m &&
     Array.isArray(m.deck) &&
     m.deck.length >= (mode === "solo" ? 2 : 1) &&
-    m.deck.every((i) => Number.isInteger(i) && cards[i]) &&
+    m.deck.every((i) => Number.isInteger(i) && i >= 0 && i < size) &&
     [m.you, m.them, m.ties, m.round].every((n) => Number.isInteger(n) && n >= 0) &&
     (!m.result || ["win", "loss", "tie"].includes(m.result)) &&
     (m.stat === undefined || keys.includes(m.stat))
   );
 }
 
-function load(): Session {
+function load(n: number): Session {
+  const cards = decks[n];
+  const version = versionFor(n);
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-    // Preserve the score and draw order, without replaying a previous edition's comparison.
-    if (saved?.version === legacyVersion && saved.solo) {
-      delete saved.solo.stat;
+    const saved = JSON.parse(localStorage.getItem(storageFor(n)) || "null");
+    // The original 34 cards retain their indices. Finish the current draw pile
+    // before shuffling in the expansion.
+    const original = cards.slice(0, 34).map(c => c.assembly_accession).join(",");
+    if (!n && saved?.solo && [original, `${keys.join(",")}:${original}`].includes(saved.version)) {
+      if (saved.version === original) delete saved.solo.stat;
       saved.version = version;
     }
     if (
       saved?.version === version &&
       ["solo", "pair"].includes(saved.mode) &&
-      valid(saved.solo, "solo") &&
-      valid(saved.pair, "pair") &&
-      (!saved.undo || valid(saved.undo, "pair"))
+      valid(saved.solo, "solo", cards.length) &&
+      valid(saved.pair, "pair", cards.length) &&
+      (!saved.undo || valid(saved.undo, "pair", cards.length))
     )
       return saved;
   } catch {
@@ -60,19 +64,32 @@ function load(): Session {
 }
 
 export default function HomePage() {
+  const [number, setNumber] = useState(0);
+  const cards = decks[number];
   const [savedSession, setSession] = useState<Session>();
+  function chooseDeck(n: number, mode?: Mode) {
+    const next = load(n);
+    setNumber(n);
+    setSession({ ...next, mode: mode ?? next.mode });
+  }
   useEffect(() => {
-    setSession(load());
+    let n = 0;
+    try {
+      const last = Number(localStorage.getItem(`${storageKey}-selection`));
+      if (decks[last]) n = last;
+    } catch { /* Storage is optional. */ }
+    chooseDeck(n);
   }, []);
   useEffect(() => {
     if (savedSession) {
       try {
-        localStorage.setItem(storageKey, JSON.stringify({ ...savedSession, version }));
+        localStorage.setItem(`${storageKey}-selection`, String(number));
+        localStorage.setItem(storageFor(number), JSON.stringify({ ...savedSession, version: versionFor(number) }));
       } catch {
         /* Play in memory. */
       }
     }
-  }, [savedSession]);
+  }, [savedSession, number]);
   if (cards.length < 2)
     return <p role="alert">The deck needs at least two cards. Please check back later.</p>;
   if (!savedSession) return <p role="status">Shuffling cards…</p>;
@@ -119,6 +136,7 @@ export default function HomePage() {
           <button aria-pressed={!solo} onClick={() => setSession({ ...session, mode: "pair" })}>
             Two phones
           </button>
+          <DeckSelect value={number} onChange={(n) => chooseDeck(n, mode)} />
         </div>
         <div aria-live="polite" aria-atomic="true">
           <div className="score">

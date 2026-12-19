@@ -13,7 +13,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA237",
     "biosample": null,
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -29,7 +30,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA2479568",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -45,7 +47,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA520784",
     "biosample": "SAMN10867607",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -61,7 +64,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA633568",
     "biosample": "SAMN14886864",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -77,7 +81,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA331",
     "biosample": null,
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -93,7 +98,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJDB8163",
     "biosample": "SAMD00166968",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -109,7 +115,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA557095",
     "biosample": "SAMN12389466",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -125,7 +132,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJDB9563",
     "biosample": "SAMD00217348",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -141,7 +149,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA226",
     "biosample": "SAMN01911278",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -157,7 +166,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA78789",
     "biosample": "SAMN02602959",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -173,7 +183,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA603241",
     "biosample": "SAMN13925583",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -189,7 +200,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA231221",
     "biosample": "SAMN22091657",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -205,7 +217,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA241",
     "biosample": "SAMN02604315",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -221,7 +234,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA76",
     "biosample": "SAMEA3138188",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-positive",
@@ -237,7 +251,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA78",
     "biosample": "SAMEA1705932",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -253,7 +268,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA225",
     "biosample": "SAMN02604091",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -269,7 +285,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA36",
     "biosample": "SAMN02603969",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -285,7 +302,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA233",
     "biosample": "SAMN02603995",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -301,7 +319,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA46",
     "biosample": "SAMEA1705957",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Acid-fast",
@@ -317,7 +336,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA224",
     "biosample": "SAMEA3138326",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -333,7 +353,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA57",
     "biosample": "SAMEA3138319",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -349,7 +370,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA242",
     "biosample": "SAMEA1705940",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -365,7 +387,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA45",
     "biosample": null,
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "No cell wall",
@@ -381,7 +404,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA97",
     "biosample": "SAMN02603983",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -397,7 +421,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA34",
     "biosample": "SAMEA1705942",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-positive",
@@ -413,7 +438,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA276",
     "biosample": "SAMEA3138329",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -429,7 +455,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA22",
     "biosample": "SAMN02603156",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -445,7 +472,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA8",
     "biosample": null,
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -461,7 +489,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA408",
     "biosample": "SAMN02604096",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -477,7 +506,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA29859",
     "biosample": "SAMN02603540",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -493,7 +523,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA219",
     "biosample": "SAMN02603991",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -509,7 +540,8 @@
     "refseq_category": "reference genome",
     "bioproject": "PRJNA9636",
     "biosample": "SAMN02603386",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -525,7 +557,8 @@
     "refseq_category": null,
     "bioproject": "PRJNA41",
     "biosample": "SAMN02603970",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -541,6 +574,347 @@
     "refseq_category": null,
     "bioproject": "PRJNA16313",
     "biosample": "SAMN02604150",
-    "who_priority": true
+    "who_priority": true,
+    "deck": 1
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Actinomycetota",
+    "taxid_input": "216816",
+    "taxonomy_id": 565042,
+    "species": "Bifidobacterium longum subsp. longum JCM 1217",
+    "assembly_accession": "GCF_000196555.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM19655v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2011-01-28",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJDA32047",
+    "biosample": "SAMD00060951",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Actinomycetota",
+    "taxid_input": "1718",
+    "taxonomy_id": 196627,
+    "species": "Corynebacterium glutamicum ATCC 13032",
+    "assembly_accession": "GCF_000011325.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM1132v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2004-02-18",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA307",
+    "biosample": "SAMD00061105",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Bacillota",
+    "taxid_input": "1245",
+    "taxonomy_id": 203120,
+    "species": "Leuconostoc mesenteroides subsp. mesenteroides ATCC 8293",
+    "assembly_accession": "GCF_000014445.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM1444v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2006-10-13",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA315",
+    "biosample": "SAMN02598482",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Bacillota",
+    "taxid_input": "1579",
+    "taxonomy_id": 1579,
+    "species": "Lactobacillus acidophilus",
+    "assembly_accession": "GCF_034298135.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM3429813v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2023-12-12",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA1047083",
+    "biosample": "SAMN38517762",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Pseudomonadota",
+    "taxid_input": "70863",
+    "taxonomy_id": 211586,
+    "species": "Shewanella oneidensis MR-1",
+    "assembly_accession": "GCF_000146165.2",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM14616v2",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2012-11-02",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA335",
+    "biosample": "SAMN02604014",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Cyanobacteriota",
+    "taxid_input": "32046",
+    "taxonomy_id": 269084,
+    "species": "Synechococcus elongatus PCC 6301",
+    "assembly_accession": "GCF_022984195.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM2298419v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2022-04-14",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA770342",
+    "biosample": "SAMN22215291",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Pseudomonadota",
+    "taxid_input": "1355477",
+    "taxonomy_id": 224911,
+    "species": "Bradyrhizobium diazoefficiens USDA 110",
+    "assembly_accession": "GCF_001642675.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM164267v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2016-05-12",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA282645",
+    "biosample": "SAMN03573437",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Thermodesulfobacteriota",
+    "taxid_input": "35554",
+    "taxonomy_id": 243231,
+    "species": "Geobacter sulfurreducens PCA",
+    "assembly_accession": "GCF_000007985.2",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM798v2",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2012-07-31",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA192",
+    "biosample": "SAMN02603989",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Deinococcota",
+    "taxid_input": "1299",
+    "taxonomy_id": 243230,
+    "species": "Deinococcus radiodurans R1 = ATCC 13939 = DSM 20539",
+    "assembly_accession": "GCF_020546685.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM2054668v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2021-10-25",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA530377",
+    "biosample": "SAMN11313123",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Pseudomonadota",
+    "taxid_input": "915",
+    "taxonomy_id": 915,
+    "species": "Nitrosomonas europaea",
+    "assembly_accession": "GCF_054182965.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM5418296v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2025-12-24",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA1375795",
+    "biosample": "SAMN53698312",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Thermotogota",
+    "taxid_input": "2336",
+    "taxonomy_id": 243274,
+    "species": "Thermotoga maritima MSB8",
+    "assembly_accession": "GCF_000230655.2",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM23065v3",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2013-12-20",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA63051",
+    "biosample": "SAMN02261406",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Pseudomonadota",
+    "taxid_input": "354",
+    "taxonomy_id": 354,
+    "species": "Azotobacter vinelandii",
+    "assembly_accession": "GCF_055386615.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM5538661v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2025-08-27",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJDB20694",
+    "biosample": "SAMD01611181",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Chlorobiota",
+    "taxid_input": "1097",
+    "taxonomy_id": 194439,
+    "species": "Chlorobaculum tepidum TLS",
+    "assembly_accession": "GCF_000006985.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM698v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2002-07-02",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA302",
+    "biosample": "SAMN02604006",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Bacillota",
+    "taxid_input": "1590",
+    "taxonomy_id": 1590,
+    "species": "Lactiplantibacillus plantarum",
+    "assembly_accession": "GCF_009913655.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM991365v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2020-01-22",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA438180",
+    "biosample": "SAMN08707598",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "gram_stain": "Gram-positive",
+    "phylum": "Bacillota",
+    "taxid_input": "1358",
+    "taxonomy_id": 1360,
+    "species": "Lactococcus lactis subsp. lactis",
+    "assembly_accession": "GCF_003176835.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM317683v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2018-05-30",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA445480",
+    "biosample": "SAMN08792430",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Pseudomonadota",
+    "taxid_input": "542",
+    "taxonomy_id": 627343,
+    "species": "Zymomonas mobilis subsp. mobilis str. CP4 = NRRL B-14023",
+    "assembly_accession": "GCF_000498655.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM49865v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2013-11-25",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA35033",
+    "biosample": "SAMN00262712",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Myxococcota",
+    "taxid_input": "34",
+    "taxonomy_id": 246197,
+    "species": "Myxococcus xanthus DK 1622",
+    "assembly_accession": "GCF_000012685.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM1268v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2006-06-07",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA1421",
+    "biosample": "SAMN02604018",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Pseudomonadota",
+    "taxid_input": "438",
+    "taxonomy_id": 438,
+    "species": "Acetobacter pasteurianus",
+    "assembly_accession": "GCF_009914215.2",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM991421v2",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2023-07-11",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA540194",
+    "biosample": "SAMN11523864",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Cyanobacteriota",
+    "taxid_input": "1219",
+    "taxonomy_id": 167542,
+    "species": "Prochlorococcus marinus str. MIT 9515",
+    "assembly_accession": "GCF_000015665.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM1566v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2007-01-19",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA13617",
+    "biosample": "SAMN02603924",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "gram_stain": "Gram-negative",
+    "phylum": "Deinococcota",
+    "taxid_input": "271",
+    "taxonomy_id": 498848,
+    "species": "Thermus aquaticus Y51MC23",
+    "assembly_accession": "GCF_001399775.1",
+    "assembly_level": "Complete Genome",
+    "assembly_name": "ASM139977v1",
+    "assembly_source": "SOURCE_DATABASE_REFSEQ",
+    "release_date": "2015-10-19",
+    "refseq_category": "reference genome",
+    "bioproject": "PRJNA274060",
+    "biosample": "SAMN02441811",
+    "who_priority": false,
+    "deck": 1
   }
 ]

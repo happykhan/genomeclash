@@ -20,7 +20,8 @@ export default function AboutPage() {
         The classification of <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=100226"><i>Streptomyces coelicolor</i> A3(2)</a> is debated.
       </p>
       <p>
-        Gram labels describe typical cell envelopes. <i>Chlamydia</i>, <i>Rickettsia</i>, <i>Coxiella</i> and
+        Gram labels describe typical staining or cell envelope features. <i>Deinococcus radiodurans</i> stains
+        Gram-positive despite having an outer membrane. <i>Chlamydia</i>, <i>Rickettsia</i>, <i>Coxiella</i> and
         <i> Legionella</i> can be difficult to see with a routine Gram stain. <i>Mycobacterium tuberculosis</i> is
         acid-fast. <i>Mycoplasmoides genitalium</i>, also called <i>Mycoplasma genitalium</i>, lacks a cell wall.
       </p>

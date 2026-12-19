@@ -44,6 +44,7 @@ def hex_color(value: str) -> colors.Color:
 
 @dataclass
 class GenomeRow:
+    deck: int
     species: str
     display_species: str | None
     assembly_accession: str | None
@@ -83,6 +84,7 @@ def load_rows(path: Path) -> List[GenomeRow]:
     for row in data:
         rows.append(
             GenomeRow(
+                deck=int(row["deck"]),
                 species=row.get("species", "Unknown"),
                 display_species=row.get("display_species"),
                 assembly_accession=row.get("assembly_accession"),
@@ -242,7 +244,7 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
 
     if row.who_priority:
         c.setFillColor(accent)
-        draw_star(c, x + CARD_WIDTH - padding - 8, y + CARD_HEIGHT - padding - 6, 6, 2.8)
+        draw_star(c, x + CARD_WIDTH - padding - 32, y + CARD_HEIGHT - padding - 6, 5, 2.4)
 
     # Title
     title_x = x + padding
@@ -253,10 +255,12 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
 
     # Phylum badge
     badge_height = 14
-    badge_padding = 6
+    wide = len(phylum) > 18 or gram_key == "neutral"
+    badge_padding = 3 if wide else 6
+    badge_font = 6.4 if wide else 7.2
     badge_y = title_y + 8
-    c.setFont(FONT_DISPLAY, 7.2)
-    badge_text_width = stringWidth(phylum.upper(), FONT_DISPLAY, 7.2)
+    c.setFont(FONT_DISPLAY, badge_font)
+    badge_text_width = stringWidth(phylum.upper(), FONT_DISPLAY, badge_font)
     badge_width = badge_text_width + badge_padding * 2
     c.setFillColor(phylum_bg)
     c.setStrokeColor(colors.Color(0, 0, 0, alpha=0))
@@ -267,12 +271,18 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     # Gram indicator pill
     gram_text, gram_label = gram_label_from_key(gram_key, row.gram_stain)
     gram_bg, gram_text_color = gram_pill_colors(gram_key)
-    gram_width = stringWidth(gram_text, FONT_DISPLAY, 7.2) + badge_padding * 2
+    gram_width = stringWidth(gram_text, FONT_DISPLAY, badge_font) + badge_padding * 2
     gram_x = title_x + badge_width + 6
     c.setFillColor(gram_bg)
     c.roundRect(gram_x, badge_y, gram_width, badge_height, 8, stroke=0, fill=1)
     c.setFillColor(gram_text_color)
     c.drawString(gram_x + badge_padding, badge_y + 4, gram_text)
+    c.setFont(FONT_DISPLAY_BOLD, 7.2)
+    c.setFillColor(ink_soft)
+    tag = f"Deck {row.deck}"
+    if gram_x + gram_width + 3 > x + CARD_WIDTH - padding - stringWidth(tag, FONT_DISPLAY_BOLD, 7.2):
+        raise ValueError(f"Labels too wide: {row.assembly_accession}")
+    c.drawRightString(x + CARD_WIDTH - padding, badge_y + 4, tag)
 
     title_y -= 9
     c.setFillColor(ink)
@@ -427,10 +437,14 @@ def build_pdf(rows: List[GenomeRow], output: Path, include_backs: bool) -> None:
     register_fonts()
     output.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(output), pagesize=A4, initialFontName=FONT_DISPLAY)
-    c.setTitle("Genome Clash | Nine-stat deck | A4")
+    numbers = sorted({row.deck for row in rows})
+    c.setTitle("Genome Clash | Deck " + ", ".join(map(str, numbers)) + " | A4")
 
     per_page = COLS * ROWS
     for page_rows in chunked(rows, per_page):
+        c.setFont(FONT_DISPLAY_BOLD, 8)
+        c.setFillColor(hex_color("3d4a55"))
+        c.drawCentredString(page_width / 2, page_height - 13, f"Genome Clash   /   Deck {page_rows[0].deck}")
         for idx, row in enumerate(page_rows):
             col = idx % COLS
             row_idx = idx // COLS
@@ -455,6 +469,7 @@ def build_pdf(rows: List[GenomeRow], output: Path, include_backs: bool) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a print-ready PDF of Genome Clash cards.")
     parser.add_argument("--press", help="Also generate individual fronts and backs with 3 mm bleed.")
+    parser.add_argument("--split", action="store_true", help="Also write a duplex A4 PDF per deck.")
     parser.add_argument(
         "--input",
         default="public/data/genomes.json",
@@ -497,7 +512,16 @@ def main() -> int:
     if not rows:
         print("No genomes found in input JSON.")
         return 1
-    build_pdf(rows, Path(args.output), args.include_backs)
+    rows.sort(key=lambda row: row.deck)
+    output = Path(args.output)
+    if args.split:
+        groups = [[row for row in rows if row.deck == number] for number in (1, 2, 3)]
+        if any(len(group) != 2 * COLS * ROWS for group in groups) or len(rows) != 54:
+            raise ValueError("Expected three decks of 18 cards each")
+    build_pdf(rows, output, args.include_backs)
+    if args.split:
+        for number, group in enumerate(groups, 1):
+            build_pdf(group, output.with_name(f"genome-clash-deck-{number}.pdf"), True)
     if args.press:
         build_press(rows, Path(args.press))
     print(f"Wrote PDF to {args.output}")

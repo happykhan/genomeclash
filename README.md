@@ -11,7 +11,7 @@ Genome Clash is a browser-based, educational genomics card game. It turns bacter
 - **Data pipeline**: `scripts/genome_metrics.py` downloads each referenced assembly, computes metrics from sequence + annotation files, and emits a single JSON/CSV table.
 - **Web app**: Next.js bundles the JSON deck at build time. Solo and two-phone matches save progress locally. The deck explorer supports search, side-by-side comparison and stat definitions.
 - **Print & play**: `scripts/print_cards_pdf.py` builds a ready-to-print PDF of all cards (A4, standard 2.5\" × 3.5\" size).
-- **Curation**: `data/reference_genomes.json` pins the 34 reviewed records, Gram labels and phyla. `data/curation.csv` provides species names, strain labels and factoids keyed by assembly accession. The ANI match is retained as metadata only.
+- **Curation**: `data/reference_genomes.json` pins 54 records, deck numbers, Gram labels and phyla. `data/curation.csv` provides species names, strain labels and factoids keyed by assembly accession. The ANI match is retained as metadata only.
 
 ## Cloudflare deployment
 
@@ -64,7 +64,8 @@ Open `http://localhost:3000`.
 npm run build-pdf
 ```
 
-The A4 deck uses long-edge duplex printing at 100%. The press PDF alternates
+The three numbered A4 PDFs each contain 18 different species on two sheets.
+The combined PDF uses six sheets. Print long-edge duplex at 100%. The press PDF alternates
 individual fronts and backs at 63.5 × 88.9 mm trim with 3 mm bleed and crop marks.
 Both embed the project fonts. The press artwork uses RGB; confirm the printer's
 required colour profile and proof a card before a full run. The Helix Ace SVG
@@ -75,7 +76,7 @@ is in `public/helix-ace.svg`; its 1024 px render `app/icon.png` also supplies th
 Open `/deck` and sort by highest win rate. Each card faces every other card on each stat.
 The rate is wins divided by all comparisons, including ties. The game uses displayed
 precision and rewards earlier release dates. The computer randomly samples two stats
-and chooses whichever gives its card more wins against the full deck.
+and chooses whichever gives its card more wins against the selected deck.
 Run `npm test` with Node 24 to check these rules and match progression.
 Run `npm run balance` for CSVs and plots under `data/balance/`.
 

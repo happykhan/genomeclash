@@ -446,6 +446,8 @@ def main() -> int:
                 row["gram_stain"] = ref_row.get("gram_stain")
             if "who_priority" in ref_row:
                 row["who_priority"] = ref_row.get("who_priority")
+            if "deck" in ref_row:
+                row["deck"] = int(ref_row["deck"])
             rows.append(row)
 
     if not rows or len(rows) != len(reference_rows):

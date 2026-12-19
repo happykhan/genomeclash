@@ -22,7 +22,7 @@ test("card identities come from the reviewed assembly records, never the ANI mat
   for (const card of cards) {
     const ref = byId.get(card.assembly_accession);
     assert.ok(ref);
-    for (const key of ["taxonomy_id", "taxid_input", "species", "phylum", "gram_stain", "who_priority"]) {
+    for (const key of ["taxonomy_id", "taxid_input", "species", "phylum", "gram_stain", "who_priority", "deck"]) {
       assert.equal(card[key], ref[key], `${card.assembly_accession}: ${key}`);
     }
     assert.ok(card.display_species && card.species.startsWith(card.display_species));
@@ -34,6 +34,19 @@ test("card identities come from the reviewed assembly records, never the ANI mat
   assert.equal(cga.phylum, "Pseudomonadota");
   assert.equal(cards.find(c => c.strain === "26695").phylum, "Campylobacterota");
   assert.deepEqual(cards.filter(c => c.who_priority).map(c => c.strain), ["FPR3757"]);
+});
+
+test("three full duplex decks each have 18 species and a competitive stat per card", () => {
+  assert.equal(cards.length, 54);
+  for (const number of [1, 2, 3]) {
+    const group = cards.filter(c => c.deck === number);
+    assert.equal(group.length, 18);
+    assert.equal(new Set(group.map(nameOf)).size, 18);
+    for (const card of group) {
+      assert.ok(card.factoid && card.strain);
+      assert.ok(keys.some(k => group.filter(b => compare(card, b, k) > 0).length >= 10));
+    }
+  }
 });
 
 test("comparisons use displayed precision, dates run backwards and missing values lose", () => {

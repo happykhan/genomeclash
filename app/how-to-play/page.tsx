@@ -5,13 +5,17 @@ export default function HowToPlayPage() {
     <section className="about">
       <h1>How to play</h1>
       <p>
+        Pick Deck 1, 2 or 3 to play with 18 cards, or choose All to mix all 54.
+        Each selection has its own score. On two phones, choose the same deck.
+      </p>
+      <p>
         First to 10 points wins. Take turns choosing one of nine stats before revealing your cards. Higher values
         win, except for release dates: the oldest wins. A missing value (N/A) loses to any known value.
       </p>
       <h2 className="howto-heading">Solo</h2>
       <p>
         You go first. Tap a stat to read its definition, then confirm your choice. On its turn the
-        computer samples two stats at random and picks the one that beats more cards in the full deck. It
+        computer samples two stats at random and picks the one that beats more cards in the selected deck. It
         only sees its own card. Reveal its choice to score.
       </p>
       <h2 className="howto-heading">Two phones</h2>

@@ -21,7 +21,8 @@
     "taxid_input": "1280",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Streptococcus pneumoniae",
@@ -45,7 +46,8 @@
     "taxid_input": "1313",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Enterococcus faecium",
@@ -69,7 +71,8 @@
     "taxid_input": "1352",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Campylobacter armoricus",
@@ -93,7 +96,8 @@
     "taxid_input": "194",
     "phylum": "Campylobacterota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Pseudomonas aeruginosa PAO1",
@@ -117,7 +121,8 @@
     "taxid_input": "287",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Enterobacter asburiae",
@@ -141,7 +146,8 @@
     "taxid_input": "354276",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Acinetobacter baumannii",
@@ -165,7 +171,8 @@
     "taxid_input": "470",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Neisseria gonorrhoeae",
@@ -189,7 +196,8 @@
     "taxid_input": "485",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Escherichia coli O157:H7 str. Sakai",
@@ -213,7 +221,8 @@
     "taxid_input": "562",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Klebsiella pneumoniae subsp. pneumoniae HS11286",
@@ -237,7 +246,8 @@
     "taxid_input": "573",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Shigella dysenteriae",
@@ -261,7 +271,8 @@
     "taxid_input": "620",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Haemophilus influenzae",
@@ -285,7 +296,8 @@
     "taxid_input": "727",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Salmonella enterica subsp. enterica serovar Typhimurium str. LT2",
@@ -309,7 +321,8 @@
     "taxid_input": "90371",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Bacillus subtilis subsp. subtilis str. 168",
@@ -333,7 +346,8 @@
     "taxid_input": "1423",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Clostridioides difficile 630",
@@ -357,7 +371,8 @@
     "taxid_input": "1496",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Escherichia coli str. K-12 substr. MG1655",
@@ -381,7 +396,8 @@
     "taxid_input": "562",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Vibrio cholerae O1 biovar El Tor str. N16961",
@@ -405,7 +421,8 @@
     "taxid_input": "666",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Helicobacter pylori 26695",
@@ -429,7 +446,8 @@
     "taxid_input": "210",
     "phylum": "Campylobacterota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Bacteroides fragilis NCTC 9343",
@@ -453,7 +471,8 @@
     "taxid_input": "817",
     "phylum": "Bacteroidota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Mycobacterium tuberculosis H37Rv",
@@ -477,7 +496,8 @@
     "taxid_input": "1773",
     "phylum": "Actinomycetota",
     "gram_stain": "Acid-fast",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Rhodopseudomonas palustris CGA009",
@@ -501,7 +521,8 @@
     "taxid_input": "1076",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Streptomyces coelicolor A3(2)",
@@ -525,7 +546,8 @@
     "taxid_input": "1902",
     "phylum": "Actinomycetota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Chlamydia trachomatis D/UW-3/CX",
@@ -549,7 +571,8 @@
     "taxid_input": "813",
     "phylum": "Chlamydiota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Mycoplasmoides genitalium G37",
@@ -573,7 +596,8 @@
     "taxid_input": "243273",
     "phylum": "Mycoplasmatota",
     "gram_stain": "No cell wall",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Yersinia pestis CO92",
@@ -597,7 +621,8 @@
     "taxid_input": "632",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Listeria monocytogenes EGD-e",
@@ -621,7 +646,8 @@
     "taxid_input": "1639",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Legionella pneumophila subsp. pneumophila str. Philadelphia 1",
@@ -645,7 +671,8 @@
     "taxid_input": "446",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Campylobacter jejuni subsp. jejuni NCTC 11168 = ATCC 700819",
@@ -669,7 +696,8 @@
     "taxid_input": "197",
     "phylum": "Campylobacterota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Shigella flexneri 2a str. 2457T",
@@ -693,7 +721,8 @@
     "taxid_input": "623",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 3
   },
   {
     "species": "Clostridium botulinum A2 str. Kyoto",
@@ -717,7 +746,8 @@
     "taxid_input": "1491",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Haemophilus influenzae Rd KW20",
@@ -741,7 +771,8 @@
     "taxid_input": "727",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 1
   },
   {
     "species": "Rickettsia rickettsii str. 'Sheila Smith'",
@@ -765,7 +796,8 @@
     "taxid_input": "780",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Coxiella burnetii RSA 493",
@@ -789,7 +821,8 @@
     "taxid_input": "777",
     "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": false
+    "who_priority": false,
+    "deck": 2
   },
   {
     "species": "Staphylococcus aureus subsp. aureus USA300_FPR3757",
@@ -813,6 +846,507 @@
     "taxid_input": "1280",
     "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": true
+    "who_priority": true,
+    "deck": 1
+  },
+  {
+    "species": "Bifidobacterium longum subsp. longum JCM 1217",
+    "assembly_accession": "GCF_000196555.1",
+    "taxonomy_id": 565042,
+    "assembly_level": "Complete Genome",
+    "release_date": "2011-01-28",
+    "strain": "JCM 1217",
+    "species_ani": "Bifidobacterium longum",
+    "display_species": "Bifidobacterium longum",
+    "display_strain_name": null,
+    "genome_size_mb": 2.39,
+    "genes_per_mb": 836,
+    "gene_overlap_pct": 12.04,
+    "coding_dna_pct": 85.86,
+    "pseudogenes": 42,
+    "trna_per_mb": 32.28,
+    "rrna_per_mb": 5.03,
+    "gc_content_pct": 60.33,
+    "factoid": "This gut bacterium breaks down complex sugars that humans cannot digest alone.",
+    "taxid_input": "216816",
+    "phylum": "Actinomycetota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Corynebacterium glutamicum ATCC 13032",
+    "assembly_accession": "GCF_000011325.1",
+    "taxonomy_id": 196627,
+    "assembly_level": "Complete Genome",
+    "release_date": "2004-02-18",
+    "strain": "ATCC 13032",
+    "species_ani": "Corynebacterium glutamicum",
+    "display_species": "Corynebacterium glutamicum",
+    "display_strain_name": null,
+    "genome_size_mb": 3.31,
+    "genes_per_mb": 914,
+    "gene_overlap_pct": 14.11,
+    "coding_dna_pct": 85.55,
+    "pseudogenes": 51,
+    "trna_per_mb": 17.83,
+    "rrna_per_mb": 5.44,
+    "gc_content_pct": 53.81,
+    "factoid": "Food producers use this species to make glutamate, which gives foods an umami taste.",
+    "taxid_input": "1718",
+    "phylum": "Actinomycetota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Leuconostoc mesenteroides subsp. mesenteroides ATCC 8293",
+    "assembly_accession": "GCF_000014445.1",
+    "taxonomy_id": 203120,
+    "assembly_level": "Complete Genome",
+    "release_date": "2006-10-13",
+    "strain": "ATCC 8293",
+    "species_ani": "Leuconostoc mesenteroides",
+    "display_species": "Leuconostoc mesenteroides",
+    "display_strain_name": null,
+    "genome_size_mb": 2.08,
+    "genes_per_mb": 1002,
+    "gene_overlap_pct": 16.84,
+    "coding_dna_pct": 87.77,
+    "pseudogenes": 22,
+    "trna_per_mb": 33.72,
+    "rrna_per_mb": 5.78,
+    "gc_content_pct": 37.67,
+    "factoid": "Early in sauerkraut fermentation, this bacterium turns cabbage sugars into acids and gas.",
+    "taxid_input": "1245",
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "species": "Lactobacillus acidophilus",
+    "assembly_accession": "GCF_034298135.1",
+    "taxonomy_id": 1579,
+    "assembly_level": "Complete Genome",
+    "release_date": "2023-12-12",
+    "strain": "ATCC 4356",
+    "species_ani": "Lactobacillus acidophilus",
+    "display_species": "Lactobacillus acidophilus",
+    "display_strain_name": null,
+    "genome_size_mb": 1.98,
+    "genes_per_mb": 930,
+    "gene_overlap_pct": 11.95,
+    "coding_dna_pct": 85.08,
+    "pseudogenes": 79,
+    "trna_per_mb": 30.32,
+    "rrna_per_mb": 6.06,
+    "gc_content_pct": 34.72,
+    "factoid": "This species turns sugars into lactic acid and is used in fermented milk products.",
+    "taxid_input": "1579",
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Shewanella oneidensis MR-1",
+    "assembly_accession": "GCF_000146165.2",
+    "taxonomy_id": 211586,
+    "assembly_level": "Complete Genome",
+    "release_date": "2012-11-02",
+    "strain": "MR-1",
+    "species_ani": "Shewanella oneidensis",
+    "display_species": "Shewanella oneidensis",
+    "display_strain_name": null,
+    "genome_size_mb": 5.13,
+    "genes_per_mb": 873,
+    "gene_overlap_pct": 11.74,
+    "coding_dna_pct": 83.26,
+    "pseudogenes": 148,
+    "trna_per_mb": 20.27,
+    "rrna_per_mb": 5.46,
+    "gc_content_pct": 45.89,
+    "factoid": "First isolated from Lake Oneida, this bacterium can transfer electrons to minerals.",
+    "taxid_input": "70863",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Synechococcus elongatus PCC 6301",
+    "assembly_accession": "GCF_022984195.1",
+    "taxonomy_id": 269084,
+    "assembly_level": "Complete Genome",
+    "release_date": "2022-04-14",
+    "strain": "PCC 6301",
+    "species_ani": "Synechococcus elongatus",
+    "display_species": "Synechococcus elongatus",
+    "display_strain_name": null,
+    "genome_size_mb": 2.75,
+    "genes_per_mb": 1010,
+    "gene_overlap_pct": 14.27,
+    "coding_dna_pct": 88.31,
+    "pseudogenes": 7,
+    "trna_per_mb": 16.37,
+    "rrna_per_mb": 2.18,
+    "gc_content_pct": 55.44,
+    "factoid": "This cyanobacterium has an internal clock that keeps time even in constant light.",
+    "taxid_input": "32046",
+    "phylum": "Cyanobacteriota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Bradyrhizobium diazoefficiens USDA 110",
+    "assembly_accession": "GCF_001642675.1",
+    "taxonomy_id": 224911,
+    "assembly_level": "Complete Genome",
+    "release_date": "2016-05-12",
+    "strain": "USDA 110",
+    "species_ani": "Bradyrhizobium diazoefficiens",
+    "display_species": "Bradyrhizobium diazoefficiens",
+    "display_strain_name": null,
+    "genome_size_mb": 9.11,
+    "genes_per_mb": 916,
+    "gene_overlap_pct": 13.6,
+    "coding_dna_pct": 83.82,
+    "pseudogenes": 234,
+    "trna_per_mb": 5.82,
+    "rrna_per_mb": 0.33,
+    "gc_content_pct": 64.06,
+    "factoid": "In soybean root nodules, this bacterium turns nitrogen gas into a form the plant can use.",
+    "taxid_input": "1355477",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Geobacter sulfurreducens PCA",
+    "assembly_accession": "GCF_000007985.2",
+    "taxonomy_id": 243231,
+    "assembly_level": "Complete Genome",
+    "release_date": "2012-07-31",
+    "strain": "PCA",
+    "species_ani": "Geobacter sulfurreducens",
+    "display_species": "Geobacter sulfurreducens",
+    "display_strain_name": null,
+    "genome_size_mb": 3.81,
+    "genes_per_mb": 907,
+    "gene_overlap_pct": 16.32,
+    "coding_dna_pct": 90.43,
+    "pseudogenes": 21,
+    "trna_per_mb": 12.58,
+    "rrna_per_mb": 1.57,
+    "gc_content_pct": 60.94,
+    "factoid": "This bacterium can pass electrons to iron minerals outside its cell.",
+    "taxid_input": "35554",
+    "phylum": "Thermodesulfobacteriota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Deinococcus radiodurans R1 = ATCC 13939 = DSM 20539",
+    "assembly_accession": "GCF_020546685.1",
+    "taxonomy_id": 243230,
+    "assembly_level": "Complete Genome",
+    "release_date": "2021-10-25",
+    "strain": "ATCC 13939",
+    "species_ani": "Deinococcus radiodurans",
+    "display_species": "Deinococcus radiodurans",
+    "display_strain_name": null,
+    "genome_size_mb": 3.28,
+    "genes_per_mb": 971,
+    "gene_overlap_pct": 17.28,
+    "coding_dna_pct": 88.8,
+    "pseudogenes": 24,
+    "trna_per_mb": 15.25,
+    "rrna_per_mb": 2.74,
+    "gc_content_pct": 66.67,
+    "factoid": "Despite its outer membrane, this bacterium usually stains Gram-positive.",
+    "taxid_input": "1299",
+    "phylum": "Deinococcota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Nitrosomonas europaea",
+    "assembly_accession": "GCF_054182965.1",
+    "taxonomy_id": 915,
+    "assembly_level": "Complete Genome",
+    "release_date": "2025-12-24",
+    "strain": "DSM 28437",
+    "species_ani": "Nitrosomonas europaea",
+    "display_species": "Nitrosomonas europaea",
+    "display_strain_name": null,
+    "genome_size_mb": 2.81,
+    "genes_per_mb": 935,
+    "gene_overlap_pct": 16.28,
+    "coding_dna_pct": 87.52,
+    "pseudogenes": 49,
+    "trna_per_mb": 14.59,
+    "rrna_per_mb": 1.07,
+    "gc_content_pct": 50.73,
+    "factoid": "This bacterium gets energy by converting ammonia to nitrite in the nitrogen cycle.",
+    "taxid_input": "915",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "species": "Thermotoga maritima MSB8",
+    "assembly_accession": "GCF_000230655.2",
+    "taxonomy_id": 243274,
+    "assembly_level": "Complete Genome",
+    "release_date": "2013-12-20",
+    "strain": "MSB8",
+    "species_ani": "Thermotoga maritima",
+    "display_species": "Thermotoga maritima",
+    "display_strain_name": null,
+    "genome_size_mb": 1.87,
+    "genes_per_mb": 1020,
+    "gene_overlap_pct": 39.01,
+    "coding_dna_pct": 94.87,
+    "pseudogenes": 10,
+    "trna_per_mb": 24.6,
+    "rrna_per_mb": 1.6,
+    "gc_content_pct": 46.25,
+    "factoid": "Its loose outer sheath resembles a Roman toga, giving the genus its name.",
+    "taxid_input": "2336",
+    "phylum": "Thermotogota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Azotobacter vinelandii",
+    "assembly_accession": "GCF_055386615.1",
+    "taxonomy_id": 354,
+    "assembly_level": "Complete Genome",
+    "release_date": "2025-08-27",
+    "strain": "JCM 21475",
+    "species_ani": "Azotobacter vinelandii",
+    "display_species": "Azotobacter vinelandii",
+    "display_strain_name": null,
+    "genome_size_mb": 5.38,
+    "genes_per_mb": 891,
+    "gene_overlap_pct": 16.57,
+    "coding_dna_pct": 85.38,
+    "pseudogenes": 135,
+    "trna_per_mb": 11.9,
+    "rrna_per_mb": 3.35,
+    "gc_content_pct": 65.65,
+    "factoid": "This soil bacterium can fix nitrogen from the air without a plant partner.",
+    "taxid_input": "354",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Chlorobaculum tepidum TLS",
+    "assembly_accession": "GCF_000006985.1",
+    "taxonomy_id": 194439,
+    "assembly_level": "Complete Genome",
+    "release_date": "2002-07-02",
+    "strain": "TLS",
+    "species_ani": "Chlorobaculum thiosulfatiphilum",
+    "display_species": "Chlorobaculum tepidum",
+    "display_strain_name": null,
+    "genome_size_mb": 2.15,
+    "genes_per_mb": 949,
+    "gene_overlap_pct": 12.9,
+    "coding_dna_pct": 86.63,
+    "pseudogenes": 47,
+    "trna_per_mb": 23.2,
+    "rrna_per_mb": 2.78,
+    "gc_content_pct": 56.53,
+    "factoid": "This green sulfur bacterium uses light for energy without releasing oxygen.",
+    "taxid_input": "1097",
+    "phylum": "Chlorobiota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Lactiplantibacillus plantarum",
+    "assembly_accession": "GCF_009913655.1",
+    "taxonomy_id": 1590,
+    "assembly_level": "Complete Genome",
+    "release_date": "2020-01-22",
+    "strain": "SRCM100442",
+    "species_ani": "Lactiplantibacillus plantarum",
+    "display_species": "Lactiplantibacillus plantarum",
+    "display_strain_name": null,
+    "genome_size_mb": 3.22,
+    "genes_per_mb": 934,
+    "gene_overlap_pct": 10.82,
+    "coding_dna_pct": 83.49,
+    "pseudogenes": 18,
+    "trna_per_mb": 20.16,
+    "rrna_per_mb": 4.96,
+    "gc_content_pct": 44.6,
+    "factoid": "This species helps give fermented vegetables such as kimchi their sour taste.",
+    "taxid_input": "1590",
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "species": "Lactococcus lactis subsp. lactis",
+    "assembly_accession": "GCF_003176835.1",
+    "taxonomy_id": 1360,
+    "assembly_level": "Complete Genome",
+    "release_date": "2018-05-30",
+    "strain": "14B4",
+    "species_ani": "Lactococcus lactis",
+    "display_species": "Lactococcus lactis",
+    "display_strain_name": null,
+    "genome_size_mb": 2.64,
+    "genes_per_mb": 997,
+    "gene_overlap_pct": 13.61,
+    "coding_dna_pct": 85.79,
+    "pseudogenes": 26,
+    "trna_per_mb": 26.52,
+    "rrna_per_mb": 7.2,
+    "gc_content_pct": 34.98,
+    "factoid": "Cheesemakers use this species to turn milk sugar into lactic acid.",
+    "taxid_input": "1358",
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Zymomonas mobilis subsp. mobilis str. CP4 = NRRL B-14023",
+    "assembly_accession": "GCF_000498655.1",
+    "taxonomy_id": 627343,
+    "assembly_level": "Complete Genome",
+    "release_date": "2013-11-25",
+    "strain": "CP4",
+    "species_ani": "Zymomonas mobilis",
+    "display_species": "Zymomonas mobilis",
+    "display_strain_name": null,
+    "genome_size_mb": 2.16,
+    "genes_per_mb": 876,
+    "gene_overlap_pct": 14.33,
+    "coding_dna_pct": 85.91,
+    "pseudogenes": 12,
+    "trna_per_mb": 22.19,
+    "rrna_per_mb": 2.77,
+    "gc_content_pct": 45.99,
+    "factoid": "This bacterium ferments sugars into ethanol and is found in the Mexican drink pulque.",
+    "taxid_input": "542",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "species": "Myxococcus xanthus DK 1622",
+    "assembly_accession": "GCF_000012685.1",
+    "taxonomy_id": 246197,
+    "assembly_level": "Complete Genome",
+    "release_date": "2006-06-07",
+    "strain": "DK 1622",
+    "species_ani": "Myxococcus xanthus",
+    "display_species": "Myxococcus xanthus",
+    "display_strain_name": null,
+    "genome_size_mb": 9.14,
+    "genes_per_mb": 800,
+    "gene_overlap_pct": 15.53,
+    "coding_dna_pct": 89.91,
+    "pseudogenes": 72,
+    "trna_per_mb": 7.22,
+    "rrna_per_mb": 1.31,
+    "gc_content_pct": 68.89,
+    "factoid": "When food runs low, thousands of cells gather to form tiny fruiting bodies.",
+    "taxid_input": "34",
+    "phylum": "Myxococcota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 2
+  },
+  {
+    "species": "Acetobacter pasteurianus",
+    "assembly_accession": "GCF_009914215.2",
+    "taxonomy_id": 438,
+    "assembly_level": "Complete Genome",
+    "release_date": "2023-07-11",
+    "strain": "CICC 22518",
+    "species_ani": "Acetobacter pasteurianus",
+    "display_species": "Acetobacter pasteurianus",
+    "display_strain_name": null,
+    "genome_size_mb": 3.4,
+    "genes_per_mb": 917,
+    "gene_overlap_pct": 16.96,
+    "coding_dna_pct": 88.16,
+    "pseudogenes": 38,
+    "trna_per_mb": 18.8,
+    "rrna_per_mb": 4.41,
+    "gc_content_pct": 51.94,
+    "factoid": "This bacterium turns alcohol into acetic acid, giving vinegar its sharp taste.",
+    "taxid_input": "438",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 3
+  },
+  {
+    "species": "Prochlorococcus marinus str. MIT 9515",
+    "assembly_accession": "GCF_000015665.1",
+    "taxonomy_id": 167542,
+    "assembly_level": "Complete Genome",
+    "release_date": "2007-01-19",
+    "strain": "MIT 9515",
+    "species_ani": "Prochlorococcus marinus",
+    "display_species": "Prochlorococcus marinus",
+    "display_strain_name": null,
+    "genome_size_mb": 1.7,
+    "genes_per_mb": 1127,
+    "gene_overlap_pct": 13.59,
+    "coding_dna_pct": 88.24,
+    "pseudogenes": 3,
+    "trna_per_mb": 21.71,
+    "rrna_per_mb": 1.76,
+    "gc_content_pct": 30.79,
+    "factoid": "This tiny ocean cyanobacterium captures sunlight and releases oxygen.",
+    "taxid_input": "1219",
+    "phylum": "Cyanobacteriota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 1
+  },
+  {
+    "species": "Thermus aquaticus Y51MC23",
+    "assembly_accession": "GCF_001399775.1",
+    "taxonomy_id": 498848,
+    "assembly_level": "Complete Genome",
+    "release_date": "2015-10-19",
+    "strain": "Y51MC23",
+    "species_ani": "Thermus aquaticus",
+    "display_species": "Thermus aquaticus",
+    "display_strain_name": null,
+    "genome_size_mb": 2.34,
+    "genes_per_mb": 1066,
+    "gene_overlap_pct": 34.85,
+    "coding_dna_pct": 91.74,
+    "pseudogenes": 64,
+    "trna_per_mb": 22.24,
+    "rrna_per_mb": 2.57,
+    "gc_content_pct": 68.04,
+    "factoid": "This hot spring bacterium gave scientists Taq polymerase, an enzyme used in PCR.",
+    "taxid_input": "271",
+    "phylum": "Deinococcota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false,
+    "deck": 1
   }
 ]
