@@ -5,7 +5,7 @@ export default function HowToPlayPage() {
     <section className="about">
       <h1>How to play</h1>
       <p>
-        First to 10 points wins. Take turns choosing one stat before revealing your cards. Higher values
+        First to 10 points wins. Take turns choosing one of nine stats before revealing your cards. Higher values
         win, except for release dates: the oldest wins. A missing value (N/A) loses to any known value.
       </p>
       <h2 className="howto-heading">Solo</h2>
@@ -22,7 +22,7 @@ export default function HowToPlayPage() {
       </p>
       <h2 className="howto-heading">Scoring</h2>
       <p>
-        The winner earns one point. Equal displayed values, including two missing values, are a tie.
+        The winner earns one point. Genes/Mb rounds down to a whole number. Equal displayed values, including two missing values, are a tie.
         Nobody scores on a tie. Discard both cards, switch callers and draw again. Reshuffle when there
         aren’t enough cards left. Solo uses one shared deck; phones shuffle independently.
       </p>

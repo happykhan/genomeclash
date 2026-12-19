@@ -3,25 +3,33 @@ export const stats = {
     "Genome size (Mb)",
     "The length of the DNA in millions of base pairs. A 3 Mb genome contains about three million base pairs.",
   ],
-  total_cdss: [
-    "Total CDS",
-    "Coding sequences (CDS) are stretches of DNA annotated as instructions for making proteins. This counts those features.",
+  genes_per_mb: [
+    "Genes/Mb",
+    "How tightly genes are packed. We divide the annotated gene count by the genome length in millions of base pairs and round down. Pseudogenes are counted separately.",
   ],
-  pseudogenes: [
-    "Pseudogenes",
-    "These sequences resemble genes but are thought to have lost their original function.",
-  ],
-  trna: [
-    "tRNA genes",
-    "Transfer RNA carries amino acids to the ribosome as it builds proteins. This counts genes for these RNA molecules.",
+  gene_overlap_pct: [
+    "Gene overlap (%)",
+    "The percentage of neighbouring gene pairs that share at least one DNA base. We compare consecutive genes in position order on each DNA sequence, including genes on opposite strands.",
   ],
   gc_content_pct: [
     "GC content (%)",
     "The percentage of DNA bases that are guanine (G) or cytosine (C). At 50%, half the bases are G or C.",
   ],
-  is_elements_per_mb: [
-    "IS elements / Mb",
-    "Insertion sequences are small mobile DNA segments. This estimate counts matching annotations per million base pairs. Some repeats may be unrelated, and multiple annotations can describe one element.",
+  coding_dna_pct: [
+    "Coding DNA (%)",
+    "The percentage of the genome covered by annotated protein-coding sequences with a protein ID. A base shared by two coding sequences counts just once.",
+  ],
+  pseudogenes: [
+    "Pseudogenes",
+    "NCBI counts gene-like sequences thought to have lost their original function. Zero means none were annotated in this record.",
+  ],
+  trna_per_mb: [
+    "tRNA genes/Mb",
+    "Transfer RNA brings amino acids to the ribosome to build proteins. This is the number of annotated transfer RNA genes per million DNA base pairs.",
+  ],
+  rrna_per_mb: [
+    "rRNA genes/Mb",
+    "Ribosomal RNA forms the core of the ribosome, where proteins are made. This counts individual ribosomal RNA genes per million DNA base pairs.",
   ],
   release_date: [
     "Release date",
@@ -48,11 +56,12 @@ export const rule = (key: Stat) => (key === "release_date" ? "Oldest date wins" 
 export function display(c: Card, key: Stat) {
   const value = c[key];
   if (value == null || value === "") return "N/A";
-  return typeof value === "number" && !Number.isInteger(value) ? value.toFixed(2) : String(value);
+  if (key === "genes_per_mb") return Math.floor(Number(value)).toLocaleString("en-US");
+  return typeof value === "number" && key !== "pseudogenes" ? value.toFixed(2) : String(value);
 }
 function points(c: Card, key: Stat) {
   const text = display(c, key);
-  const n = key === "release_date" ? -Date.parse(text) : Number(text);
+  const n = key === "release_date" ? -Date.parse(text) : Number(text.replaceAll(",", ""));
   return Number.isFinite(n) ? n : -Infinity;
 }
 export function compare(a: Card, b: Card, key: Stat) {

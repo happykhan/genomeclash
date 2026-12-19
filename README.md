@@ -61,14 +61,14 @@ Open `http://localhost:3000`.
 ### 5) Build the print-and-play PDF
 
 ```bash
-npm run build-pdf -- --input public/data/genomes.json --output public/print/genome-clash-cards.pdf --include-backs
+npm run build-pdf
 ```
 
-The PDF generator expects these font files to match the web UI typography:
-- `fonts/Space_Grotesk/static/SpaceGrotesk-Regular.ttf`
-- `fonts/Space_Grotesk/static/SpaceGrotesk-Bold.ttf`
-- `fonts/IBM_Plex_Serif/static/IBMPlexSerif-Regular.ttf`
-- `fonts/IBM_Plex_Serif/static/IBMPlexSerif-SemiBold.ttf`
+The A4 deck uses long-edge duplex printing at 100%. The press PDF alternates
+individual fronts and backs at 63.5 × 88.9 mm trim with 3 mm bleed and crop marks.
+Both embed the project fonts. The press artwork uses RGB; confirm the printer's
+required colour profile and proof a card before a full run. The Helix Ace SVG
+is in `public/helix-ace.svg`; its 1024 px render `app/icon.png` also supplies the backs.
 
 ### 6) Balance analysis
 
@@ -77,6 +77,7 @@ The rate is wins divided by all comparisons, including ties. The game uses displ
 precision and rewards earlier release dates. The computer randomly samples two stats
 and chooses whichever gives its card more wins against the full deck.
 Run `npm test` with Node 24 to check these rules and match progression.
+Run `npm run balance` for CSVs and plots under `data/balance/`.
 
 ## Data outputs
 
@@ -86,17 +87,22 @@ The generated table includes, at minimum:
 - `display_species`
 - `display_strain_name`
 - `genome_size_mb`
-- `total_cdss`
-- `pseudogenes`
-- `trna`
+- `genes_per_mb`
+- `gene_overlap_pct`
 - `gc_content_pct`
-- `is_elements_per_mb`
+- `coding_dna_pct`
+- `pseudogenes`
+- `trna_per_mb`
+- `rrna_per_mb`
+- `release_date`
 - `factoid`
 
 Plus additional metadata when available (assembly accession, taxonomy id, assembly level, release date, etc.).
 
 ## Notes
-- The IS element count is estimated from annotations using a transparent heuristic (mobile element features or transposase/insertion-sequence keywords). See `scripts/genome_metrics.py` for details.
+- Densities use the full assembly length before rounding. Genes/Mb counts GFF `gene` rows and rounds down. RNA densities count the corresponding RNA features. Pseudogenes use the NCBI count or GFF `pseudogene` rows when absent.
+- Gene overlap uses consecutive pairs in coordinate order within each sequence, across both strands, without wrapping. Coding DNA is the union of CDS intervals with a protein ID, divided by assembly length.
+- Decimal stats round once to two places. The earliest assembly release wins.
 - Rebuild the app after changing `public/data/genomes.json`.
 
 ## Local files

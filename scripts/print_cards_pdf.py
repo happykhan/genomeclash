@@ -12,7 +12,7 @@ from typing import List, Sequence
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.units import inch
+from reportlab.lib.units import inch, mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
@@ -35,7 +35,6 @@ FONT_DISPLAY_BOLD = "SpaceGrotesk-Bold"
 FONT_BODY = "IBMPlexSerif"
 FONT_BODY_SEMIBOLD = "IBMPlexSerif-SemiBold"
 FONT_BODY_ITALIC = "IBMPlexSerif-Italic"
-FONT_MONO = "Courier"
 
 
 def hex_color(value: str) -> colors.Color:
@@ -54,23 +53,27 @@ class GenomeRow:
     gram_stain: str | None
     who_priority: bool
     genome_size_mb: float
-    total_cdss: int
+    genes_per_mb: int
+    gene_overlap_pct: float
+    coding_dna_pct: float
     pseudogenes: int
-    trna: int
+    trna_per_mb: float
+    rrna_per_mb: float
     gc_content_pct: float
-    is_elements_per_mb: float
     release_date: str | None
     factoid: str | None
 
 
 METRICS = [
     ("Genome size (Mb)", "genome_size_mb"),
-    ("Total CDS", "total_cdss"),
-    ("Pseudogenes", "pseudogenes"),
-    ("tRNA", "trna"),
+    ("Genes/Mb", "genes_per_mb"),
+    ("Gene overlap (%)", "gene_overlap_pct"),
     ("GC content (%)", "gc_content_pct"),
-    ("IS elements / Mb", "is_elements_per_mb"),
-    ("Release date", "release_date"),
+    ("Coding DNA (%)", "coding_dna_pct"),
+    ("Pseudogenes", "pseudogenes"),
+    ("tRNA genes/Mb", "trna_per_mb"),
+    ("rRNA genes/Mb", "rrna_per_mb"),
+    ("Release date · oldest wins", "release_date"),
 ]
 
 
@@ -88,13 +91,15 @@ def load_rows(path: Path) -> List[GenomeRow]:
                 phylum=row.get("phylum"),
                 gram_stain=row.get("gram_stain"),
                 who_priority=parse_bool(row.get("who_priority")),
-                genome_size_mb=float(row.get("genome_size_mb", 0)),
-                total_cdss=int(row.get("total_cdss", 0)),
-                pseudogenes=int(row.get("pseudogenes", 0)),
-                trna=int(row.get("trna", 0)),
-                gc_content_pct=float(row.get("gc_content_pct", 0)),
-                is_elements_per_mb=float(row.get("is_elements_per_mb", 0)),
-                release_date=row.get("release_date"),
+                genome_size_mb=float(row["genome_size_mb"]),
+                genes_per_mb=int(row["genes_per_mb"]),
+                gene_overlap_pct=float(row["gene_overlap_pct"]),
+                coding_dna_pct=float(row["coding_dna_pct"]),
+                pseudogenes=int(row["pseudogenes"]),
+                trna_per_mb=float(row["trna_per_mb"]),
+                rrna_per_mb=float(row["rrna_per_mb"]),
+                gc_content_pct=float(row["gc_content_pct"]),
+                release_date=row["release_date"],
                 factoid=row.get("factoid"),
             )
         )
@@ -149,7 +154,7 @@ def format_metric(value: float | int | str | None) -> str:
         return "N/A"
     if isinstance(value, str):
         return value
-    if isinstance(value, float) and not value.is_integer():
+    if isinstance(value, float):
         return f"{value:.2f}"
     return f"{int(value)}"
 
@@ -225,15 +230,15 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     factoid_bg = colors.Color(0.07, 0.12, 0.16, alpha=0.06)
 
     radius = 14
-    padding = 12
-    top_offset = 8
+    padding = 10
+    top_offset = 11
 
     gram_key = gram_key_from_value(row.gram_stain)
     gram_border = gram_border_color(gram_key, card_border)
     c.setFillColor(card_bg)
     c.setStrokeColor(gram_border)
     c.setLineWidth(2.2)
-    c.roundRect(x, y, CARD_WIDTH, CARD_HEIGHT, radius, stroke=1, fill=1)
+    c.roundRect(x + 1.1, y + 1.1, CARD_WIDTH - 2.2, CARD_HEIGHT - 2.2, radius, stroke=1, fill=1)
 
     if row.who_priority:
         c.setFillColor(accent)
@@ -269,48 +274,49 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     c.setFillColor(gram_text_color)
     c.drawString(gram_x + badge_padding, badge_y + 4, gram_text)
 
-    title_y -= 8
+    title_y -= 9
     c.setFillColor(ink)
-    c.setFont(FONT_DISPLAY_BOLD, 11)
-    title_lines = wrap_text(display_species, FONT_DISPLAY_BOLD, 11, CARD_WIDTH - 2 * padding)
-    if len(title_lines) > 2:
+    width = CARD_WIDTH - 2 * padding
+    size = min(12.5, (width - 2) / stringWidth(display_species, FONT_DISPLAY_BOLD, 1))
+    if size < 9:
         raise ValueError(f"Species name too long: {display_species}")
-    for line in title_lines:
-        draw_italic_line(c, title_x, title_y, line, FONT_DISPLAY_BOLD, 11)
-        title_y -= 13
+    draw_italic_line(c, title_x, title_y, display_species, FONT_DISPLAY_BOLD, size)
+    title_y -= 12
 
     subtitle = row.assembly_accession or "Reference genome"
     strain = row.display_strain_name or row.strain
     c.setFillColor(ink_soft)
-    c.setFont(FONT_MONO, 8.2)
-    subtitle_lines = [subtitle]
     if strain:
-        combined = f"{subtitle} • {strain}"
-        subtitle_lines = [combined] if stringWidth(combined, FONT_MONO, 8.2) <= CARD_WIDTH - 2 * padding else [subtitle, strain]
-    if any(stringWidth(line, FONT_MONO, 8.2) > CARD_WIDTH - 2 * padding for line in subtitle_lines):
+        subtitle += f" • {strain}"
+    size = min(8.2, width / stringWidth(subtitle, FONT_DISPLAY, 1))
+    if size < 7:
         raise ValueError(f"Strain label too long: {subtitle}")
-    for line in subtitle_lines:
-        c.drawString(title_x, title_y, line)
-        title_y -= 10
+    c.setFont(FONT_DISPLAY, size)
+    c.drawString(title_x, title_y, subtitle)
 
     # Metrics
-    metrics_top = title_y - 10
-    for label, key in METRICS:
+    metrics_top = title_y - 16
+    for i, (label, key) in enumerate(METRICS):
         value = getattr(row, key)
+        text = f"{value:,}" if key == "genes_per_mb" else format_metric(value)
+        label_size = 7.8 if key == "release_date" else 8.8
+        value_size = 9 if key == "release_date" else 10
+        if stringWidth(label, FONT_DISPLAY, label_size) + stringWidth(text, FONT_DISPLAY_BOLD, value_size) + 4 > width:
+            raise ValueError(f"Metric too wide: {row.assembly_accession} {key}")
         c.setFillColor(ink_soft)
-        c.setFont(FONT_DISPLAY, 8.0)
+        c.setFont(FONT_DISPLAY, label_size)
         c.drawString(title_x, metrics_top, label)
         c.setFillColor(ink)
-        c.setFont(FONT_DISPLAY_BOLD, 9.0)
-        c.drawRightString(x + CARD_WIDTH - padding, metrics_top, format_metric(value))
-        c.setStrokeColor(colors.Color(0.07, 0.12, 0.16, alpha=0.18))
+        c.setFont(FONT_DISPLAY_BOLD, value_size)
+        c.drawRightString(x + CARD_WIDTH - padding, metrics_top, text)
+        c.setStrokeColor(hex_color("929897" if i % 3 == 2 else "d8d5cc"))
         c.setLineWidth(0.5)
         c.line(title_x, metrics_top - 4, x + CARD_WIDTH - padding, metrics_top - 4)
-        metrics_top -= 13
+        metrics_top -= 15
 
     # Factoid box
-    factoid_height = 56
-    factoid_y = y + padding + 2
+    factoid_height = 45
+    factoid_y = y + padding
     c.setFillColor(factoid_bg)
     c.setStrokeColor(colors.Color(0.07, 0.12, 0.16, alpha=0.15))
     c.roundRect(
@@ -330,48 +336,76 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     lines = wrap_text(factoid_text, FONT_BODY, 8.2, width)
     if len(lines) > 4 or any(stringWidth(line, FONT_BODY, 8.2) > width for line in lines):
         raise ValueError(f"Factoid too long for {row.assembly_accession}")
-    text_y = factoid_y + factoid_height - 12
+    text_y = factoid_y + (factoid_height + (len(lines) - 1) * 10) / 2 - 3
     for line in lines:
         c.drawString(x + padding + 4, text_y, line)
-        text_y -= 11
+        text_y -= 10
 
 
 def draw_card_back(c: canvas.Canvas, x: float, y: float) -> None:
-    card_bg = hex_color("fff9f0")
-    card_border = hex_color("1f2326")
-    accent = hex_color("ff8f2f")
+    c.saveState()
+    c.translate(x + CARD_WIDTH / 2, y + CARD_HEIGHT / 2)
+    cream = hex_color("fff9f0")
+    accent = hex_color("ff8224")
     ink = hex_color("12202a")
-
-    radius = 14
-    padding = 12
-
-    c.setFillColor(card_bg)
-    c.setStrokeColor(card_border)
+    c.setFillColor(cream)
+    c.setStrokeColor(ink)
     c.setLineWidth(2)
-    c.roundRect(x, y, CARD_WIDTH, CARD_HEIGHT, radius, stroke=1, fill=1)
-
-    # Center emblem
-    emblem_size = 120
-    emblem_x = x + (CARD_WIDTH - emblem_size) / 2
-    emblem_y = y + (CARD_HEIGHT - emblem_size) / 2
-    c.setFillColor(colors.Color(1, 0.56, 0.18, alpha=0.25))
-    c.setStrokeColor(card_border)
-    c.setLineWidth(1.5)
-    c.roundRect(emblem_x, emblem_y, emblem_size, emblem_size, 16, stroke=1, fill=1)
-
+    c.roundRect(-89, -125, 178, 250, 14, stroke=1, fill=1)
+    c.setLineWidth(0.65)
+    c.roundRect(-83, -119, 166, 238, 10)
+    # Mirrored strands and diamond pips frame the mark.
+    for _ in range(2):
+        c.setStrokeColor(ink)
+        c.setLineWidth(0.8)
+        for i in range(10):
+            h = 67 + 3 * i
+            c.bezier(-82, h, -24, h + 40, 24, h - 36, 82, h + 4)
+        c.setFillColor(accent)
+        for dx in (-70, 70):
+            c.saveState()
+            c.translate(dx, 109)
+            c.rotate(45)
+            c.rect(-3, -3, 6, 6, fill=1, stroke=0)
+            c.restoreState()
+        c.rotate(180)
+    c.drawImage("app/icon.png", -41, -28, 82, 82, mask="auto")
     c.setFillColor(ink)
-    c.setFont(FONT_DISPLAY_BOLD, 20)
-    c.drawCentredString(x + CARD_WIDTH / 2, emblem_y + emblem_size / 2 + 8, "GC")
-    c.setFont(FONT_DISPLAY, 9.5)
-    c.drawCentredString(x + CARD_WIDTH / 2, emblem_y + emblem_size / 2 - 10, "Genome Clash")
+    c.setFont(FONT_DISPLAY_BOLD, 18)
+    c.drawCentredString(0, -46, "Genome Clash")
+    c.restoreState()
 
-    # Decorative border ticks
-    c.setStrokeColor(accent)
-    c.setLineWidth(1.2)
-    for i in range(6):
-        offset = padding + i * 6
-        c.line(x + offset, y + padding, x + offset + 3, y + padding)
-        c.line(x + CARD_WIDTH - offset, y + CARD_HEIGHT - padding, x + CARD_WIDTH - offset - 3, y + CARD_HEIGHT - padding)
+
+def build_press(rows: List[GenomeRow], output: Path) -> None:
+    bleed, margin = 3 * mm, 8 * mm
+    w, h = CARD_WIDTH, CARD_HEIGHT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    c = canvas.Canvas(str(output), pagesize=(w + 2 * margin, h + 2 * margin), initialFontName=FONT_DISPLAY)
+    c.setTitle("Genome Clash | Nine-stat deck | 3 mm bleed")
+    c.setTrimBox((margin, margin, margin + w, margin + h))
+    c.setBleedBox((margin - bleed, margin - bleed, margin + w + bleed, margin + h + bleed))
+    for row in rows:
+        for back in (False, True):
+            c.translate(margin, margin)
+            c.setFillColor(hex_color("fff9f0"))
+            c.rect(-bleed, -bleed, w + 2 * bleed, h + 2 * bleed, fill=1, stroke=0)
+            # Keep the fine coloured frame inside the trim tolerance.
+            c.saveState()
+            c.translate(4, 4)
+            c.scale((w - 8) / w, (h - 8) / h)
+            if back:
+                draw_card_back(c, 0, 0)
+            else:
+                draw_card(c, 0, 0, row)
+            c.restoreState()
+            c.setStrokeColorCMYK(0, 0, 0, 1)
+            c.setLineWidth(0.25)
+            for x, dx in [(0, -1), (w, 1)]:
+                for y, dy in [(0, -1), (h, 1)]:
+                    c.line(x + dx * 4 * mm, y, x + dx * 7 * mm, y)
+                    c.line(x, y + dy * 4 * mm, x, y + dy * 7 * mm)
+            c.showPage()
+    c.save()
 
 
 def compute_grid(page_width: float, page_height: float) -> tuple[float, float, float, float]:
@@ -392,7 +426,8 @@ def build_pdf(rows: List[GenomeRow], output: Path, include_backs: bool) -> None:
 
     register_fonts()
     output.parent.mkdir(parents=True, exist_ok=True)
-    c = canvas.Canvas(str(output), pagesize=A4)
+    c = canvas.Canvas(str(output), pagesize=A4, initialFontName=FONT_DISPLAY)
+    c.setTitle("Genome Clash | Nine-stat deck | A4")
 
     per_page = COLS * ROWS
     for page_rows in chunked(rows, per_page):
@@ -419,6 +454,7 @@ def build_pdf(rows: List[GenomeRow], output: Path, include_backs: bool) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Generate a print-ready PDF of Genome Clash cards.")
+    parser.add_argument("--press", help="Also generate individual fronts and backs with 3 mm bleed.")
     parser.add_argument(
         "--input",
         default="public/data/genomes.json",
@@ -462,6 +498,8 @@ def main() -> int:
         print("No genomes found in input JSON.")
         return 1
     build_pdf(rows, Path(args.output), args.include_backs)
+    if args.press:
+        build_press(rows, Path(args.press))
     print(f"Wrote PDF to {args.output}")
     return 0
 

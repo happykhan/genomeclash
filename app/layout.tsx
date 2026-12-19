@@ -25,7 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="site">
           <header className="site-header">
             <div className="brand">
-              <span className="brand-mark">GC</span>
+              <span className="brand-mark" aria-hidden="true" />
               <div>
                 <p className="brand-title">Genome Clash</p>
                 <p className="brand-subtitle">Bacterial genome trading cards</p>

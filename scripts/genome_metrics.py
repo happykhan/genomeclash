@@ -6,24 +6,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import re
+from collections import Counter, defaultdict
 import shutil
 import subprocess
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
-
-IS_KEYWORDS = [
-    "insertion sequence",
-    "transposase",
-    "mobile element",
-    "mobile_element",
-    "insertion-sequence",
-    "IS element",
-]
-
-IS_REGEX = re.compile(r"\bIS\d+\b", re.IGNORECASE)
 
 
 @dataclass
@@ -39,7 +28,6 @@ class AssemblyMeta:
     gc_count: Optional[int]
     atgc_count: Optional[int]
     gc_percent: Optional[float]
-    total_cdss: Optional[int]
     pseudogenes: Optional[int]
 
 
@@ -130,7 +118,6 @@ def load_metadata(report_path: Path) -> Dict[str, AssemblyMeta]:
             gc_count = assembly_stats.get("gcCount")
             atgc_count = assembly_stats.get("atgcCount")
             gc_percent = assembly_stats.get("gcPercent")
-            total_cdss = gene_counts.get("proteinCoding") or gene_counts.get("total")
             pseudogenes = gene_counts.get("pseudogene")
 
             if not accession or not species:
@@ -147,8 +134,7 @@ def load_metadata(report_path: Path) -> Dict[str, AssemblyMeta]:
                 gc_count=int(gc_count) if gc_count else None,
                 atgc_count=int(atgc_count) if atgc_count else None,
                 gc_percent=float(gc_percent) if gc_percent is not None else None,
-                total_cdss=int(total_cdss) if total_cdss else None,
-                pseudogenes=int(pseudogenes) if pseudogenes else None,
+                pseudogenes=int(pseudogenes) if pseudogenes is not None else None,
             )
     return meta
 
@@ -168,11 +154,11 @@ def parse_fasta(path: Path) -> Tuple[int, int, int]:
     return total_len, gc, n_count
 
 
-def parse_gff(path: Path) -> Tuple[int, int, int, int]:
-    total_cdss = 0
-    pseudogenes = 0
-    is_elements = 0
-    trnas = 0
+def parse_gff(path: Path, length: int) -> dict:
+    """Summarise the annotated features on each sequence independently."""
+    counts = Counter()
+    genes = defaultdict(list)
+    coding = defaultdict(list)
 
     with path.open("r") as handle:
         for line in handle:
@@ -182,23 +168,34 @@ def parse_gff(path: Path) -> Tuple[int, int, int, int]:
             if len(parts) < 9:
                 continue
             feature_type = parts[2]
-            attrs = parse_gff_attributes(parts[8])
+            counts[feature_type] += 1
+            if feature_type == "gene":
+                genes[parts[0]].append((int(parts[3]), int(parts[4])))
+            elif feature_type == "CDS" and parse_gff_attributes(parts[8]).get("protein_id"):
+                coding[parts[0]].append((int(parts[3]), int(parts[4])))
 
-            if feature_type == "CDS":
-                total_cdss += 1
-                if "pseudo" in attrs or attrs.get("pseudogene"):
-                    pseudogenes += 1
-
-            if feature_type == "pseudogene":
-                pseudogenes += 1
-
-            if feature_type == "tRNA":
-                trnas += 1
-
-            if is_is_element(feature_type, attrs):
-                is_elements += 1
-
-    return total_cdss, pseudogenes, is_elements, trnas
+    # GFF coordinates include both endpoints. Compare immediate neighbours
+    # for overlap, but take the union of all spans for coding coverage.
+    overlaps = pairs = covered = 0
+    for spans in genes.values():
+        spans.sort()
+        pairs += len(spans) - 1
+        overlaps += sum(right[0] <= left[1] for left, right in zip(spans, spans[1:]))
+    for spans in coding.values():
+        end = 0
+        for start, stop in sorted(spans):
+            covered += max(0, stop - max(start - 1, end))
+            end = max(stop, end)
+    if not length or not pairs or not 0 < covered <= length:
+        raise ValueError(f"Incomplete annotation or invalid genome length: {path}")
+    return {
+        "genes_per_mb": counts["gene"] * 1_000_000 // length,
+        "gene_overlap_pct": round(overlaps * 100 / pairs, 2),
+        "coding_dna_pct": round(covered * 100 / length, 2),
+        "pseudogenes": counts["pseudogene"],
+        "trna_per_mb": round(counts["tRNA"] * 1_000_000 / length, 2),
+        "rrna_per_mb": round(counts["rRNA"] * 1_000_000 / length, 2),
+    }
 
 
 def parse_gff_attributes(attr_text: str) -> Dict[str, str]:
@@ -212,22 +209,6 @@ def parse_gff_attributes(attr_text: str) -> Dict[str, str]:
         else:
             attrs[item] = ""
     return attrs
-
-
-def is_is_element(feature_type: str, attrs: Dict[str, str]) -> bool:
-    if feature_type in {"mobile_element", "repeat_region", "insertion_sequence", "transposable_element"}:
-        return True
-
-    for key in ("product", "note", "gene", "mobile_element_type"):
-        value = attrs.get(key, "")
-        if not value:
-            continue
-        lower = value.lower()
-        if any(word in lower for word in IS_KEYWORDS):
-            return True
-        if IS_REGEX.search(value):
-            return True
-    return False
 
 
 def find_assemblies(dataset_root: Path) -> List[Path]:
@@ -277,7 +258,7 @@ def select_assembly_dir(dataset_root: Path, accession: str) -> Optional[Path]:
     for path in assemblies:
         if path.name == accession:
             return path
-    return assemblies[0] if assemblies else None
+    return None
 
 
 def assemble_metrics(
@@ -297,14 +278,10 @@ def assemble_metrics(
     species = meta.species if meta and meta.species else accession
 
     total_len, gc, _ = parse_fasta(fasta_path)
-    gff_total_cdss, gff_pseudogenes, is_elements, trnas = parse_gff(gff_path)
 
     meta_total_len = meta.total_sequence_length if meta else None
     meta_gc = meta.gc_count if meta else None
     meta_atgc = meta.atgc_count if meta else None
-    meta_gc_pct = meta.gc_percent if meta else None
-    meta_total_cdss = meta.total_cdss if meta else None
-    meta_pseudogenes = meta.pseudogenes if meta else None
 
     genome_len = meta_total_len or total_len
     genome_size_mb = genome_len / 1_000_000 if genome_len else 0
@@ -313,9 +290,9 @@ def assemble_metrics(
     else:
         gc_content_pct = (gc / total_len * 100) if total_len else 0
 
-    total_cdss = meta_total_cdss if meta_total_cdss is not None else gff_total_cdss
-    pseudogenes = meta_pseudogenes if meta_pseudogenes is not None else gff_pseudogenes
-    is_elements_per_mb = (is_elements / genome_size_mb) if genome_size_mb else 0
+    annotation = parse_gff(gff_path, genome_len)
+    if meta and meta.pseudogenes is not None:
+        annotation["pseudogenes"] = meta.pseudogenes
 
     curated = curation.get(accession, {})
     factoid = curated.get("factoid", "")
@@ -332,13 +309,9 @@ def assemble_metrics(
         "species_ani": meta.species_ani if meta else None,
         "display_species": display_species or None,
         "display_strain_name": display_strain_name or None,
-        "genome_size_mb": round(genome_size_mb, 3),
-        "total_cdss": total_cdss,
-        "pseudogenes": pseudogenes,
-        "trna": trnas,
+        "genome_size_mb": round(genome_size_mb, 2),
+        **annotation,
         "gc_content_pct": round(gc_content_pct, 2),
-        "is_elements": is_elements,
-        "is_elements_per_mb": round(is_elements_per_mb, 3),
         "factoid": factoid,
     }
 
@@ -475,8 +448,8 @@ def main() -> int:
                 row["who_priority"] = ref_row.get("who_priority")
             rows.append(row)
 
-    if not rows:
-        print("No assemblies found. Check that the dataset includes genome + gff3 files.")
+    if not rows or len(rows) != len(reference_rows):
+        print(f"Only {len(rows)} of {len(reference_rows)} records available. Deck left unchanged.")
         return 1
 
     write_json(rows, Path(args.out_json))

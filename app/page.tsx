@@ -22,7 +22,8 @@ import {
 
 type Session = { mode: Mode; solo: Match; pair: Match; undo?: Match };
 const storageKey = "genome-clash-v1";
-const version = cards.map((c) => c.assembly_accession).join(",");
+const legacyVersion = cards.map((c) => c.assembly_accession).join(",");
+const version = `${keys.join(",")}:${legacyVersion}`;
 
 function valid(m: Match, mode: Mode) {
   return (
@@ -31,14 +32,19 @@ function valid(m: Match, mode: Mode) {
     m.deck.length >= (mode === "solo" ? 2 : 1) &&
     m.deck.every((i) => Number.isInteger(i) && cards[i]) &&
     [m.you, m.them, m.ties, m.round].every((n) => Number.isInteger(n) && n >= 0) &&
-    (!m.result ||
-      (["win", "loss", "tie"].includes(m.result) && (mode === "pair" || keys.includes(m.stat!))))
+    (!m.result || ["win", "loss", "tie"].includes(m.result)) &&
+    (m.stat === undefined || keys.includes(m.stat))
   );
 }
 
 function load(): Session {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    // Preserve the score and draw order, without replaying a previous edition's comparison.
+    if (saved?.version === legacyVersion && saved.solo) {
+      delete saved.solo.stat;
+      saved.version = version;
+    }
     if (
       saved?.version === version &&
       ["solo", "pair"].includes(saved.mode) &&

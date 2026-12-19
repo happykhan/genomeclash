@@ -37,18 +37,21 @@ test("card identities come from the reviewed assembly records, never the ANI mat
 });
 
 test("comparisons use displayed precision, dates run backwards and missing values lose", () => {
-  const a = { genome_size_mb: 1.234, release_date: "2000-01-01", total_cdss: 3 };
-  const b = { genome_size_mb: 1.231, release_date: "2001-01-01", total_cdss: 2 };
+  const a = { genome_size_mb: 1.234, release_date: "2000-01-01", genes_per_mb: 1055.9 };
+  const b = { genome_size_mb: 1.231, release_date: "2001-01-01", genes_per_mb: 970.78 };
   assert.equal(display(a, "genome_size_mb"), "1.23");
   assert.equal(compare(a, b, "genome_size_mb"), 0);
-  assert.equal(compare(a, b, "total_cdss"), 1);
+  assert.equal(display(a, "genes_per_mb"), "1,055");
+  assert.equal(display(b, "genes_per_mb"), "970");
+  assert.equal(compare(a, b, "genes_per_mb"), 1);
+  assert.equal(compare(a, { genes_per_mb: 1055 }, "genes_per_mb"), 0);
   assert.equal(compare(a, b, "release_date"), 1);
   assert.equal(compare({}, b, "release_date"), -1);
   assert.equal(compare({}, {}, "release_date"), 0);
 });
 
 test("a round scores once, ties rotate callers, and ten ends the match", () => {
-  let m = score(start(cards.length), "tie", "trna");
+  let m = score(start(cards.length), "tie", "trna_per_mb");
   assert.equal(m.ties, 1);
   assert.equal(m.you + m.them, 0);
   assert.equal(score(m, "win"), m);
@@ -72,12 +75,17 @@ test("solo deals each card once before reshuffling, phones draw one each", () =>
   assert.deepEqual(pair.deck, m.deck.slice(1));
   for (let i = 0; i < Math.floor(cards.length / 2); i++) {
     assert.notEqual(m.deck[0], m.deck[1]);
-    m = advance(score(m, "tie", "trna"), "solo", cards.length);
+    m = advance(score(m, "tie", "rrna_per_mb"), "solo", cards.length);
   }
   assert.equal(m.deck.length, cards.length);
 });
 
 test("the balance table counts exactly one win per non-tied comparison", () => {
+  assert.equal(keys.length, 9);
+  for (const card of cards) {
+    assert.ok(Number.isInteger(card.genes_per_mb));
+    for (const key of keys) assert.notEqual(display(card, key), "N/A");
+  }
   let decisive = 0;
   for (const [i, a] of cards.entries())
     for (const b of cards.slice(i + 1))

@@ -16,6 +16,6 @@ seaborn = "*"
 
 [tasks]
 genome-metrics = "python scripts/genome_metrics.py"
-build-pdf = "python scripts/print_cards_pdf.py --include-backs"
+build-pdf = "python scripts/print_cards_pdf.py --include-backs --press public/print/genome-clash-press.pdf"
 taxid-summary = "python scripts/taxid_reference_table.py"
 balance = "python scripts/balance_analysis.py"

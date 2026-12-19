@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Helix Ace">
+  <rect x="14" y="13" width="61" height="80" rx="9" transform="rotate(-12 44 53)" fill="#12202a"/>
+  <g transform="rotate(11 56 48)">
+    <rect x="25" y="7" width="62" height="81" rx="9" fill="#fff9f0" stroke="#12202a" stroke-width="5.5"/>
+    <path d="M36 15 41 22 36 29 31 22ZM76 66 81 73 76 80 71 73Z" fill="#ff8224"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M44 32H68M44 63H68" stroke="#12202a" stroke-width="5"/>
+      <path d="M42 24C42 51 70 44 70 71" stroke="#12202a" stroke-width="8"/>
+      <path d="M70 24C70 51 42 44 42 71" stroke="#ff8224" stroke-width="8"/>
+    </g>
+  </g>
+</svg>
