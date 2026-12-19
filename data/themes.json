@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Food, Water & the Gut",
+    "short": "Food & gut",
+    "description": "Gut residents, foodborne illness and bacteria found in water."
+  },
+  {
+    "name": "Hospital & Lab",
+    "short": "Hospital",
+    "description": "Hospital infections, medical devices and laboratory model organisms."
+  },
+  {
+    "name": "Community Infections",
+    "short": "Community",
+    "description": "Infections of the airways, mouth and skin, plus sexually transmitted and vector-borne diseases."
+  }
+]

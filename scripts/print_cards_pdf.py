@@ -22,6 +22,7 @@ CARD_WIDTH = 2.5 * inch
 CARD_HEIGHT = 3.5 * inch
 COLS = 3
 ROWS = 3
+THEMES = json.loads(Path("data/themes.json").read_text())
 
 FONT_DIR = Path("fonts")
 DISPLAY_REGULAR = FONT_DIR / "Space_Grotesk" / "static" / "SpaceGrotesk-Regular.ttf"
@@ -438,13 +439,16 @@ def build_pdf(rows: List[GenomeRow], output: Path, include_backs: bool) -> None:
     output.parent.mkdir(parents=True, exist_ok=True)
     c = canvas.Canvas(str(output), pagesize=A4, initialFontName=FONT_DISPLAY)
     numbers = sorted({row.deck for row in rows})
-    c.setTitle("Genome Clash | Deck " + ", ".join(map(str, numbers)) + " | A4")
+    title = THEMES[numbers[0] - 1]["name"] if len(numbers) == 1 else "All three decks"
+    c.setTitle(f"Genome Clash | {title} | A4")
 
     per_page = COLS * ROWS
     for page_rows in chunked(rows, per_page):
         c.setFont(FONT_DISPLAY_BOLD, 8)
         c.setFillColor(hex_color("3d4a55"))
-        c.drawCentredString(page_width / 2, page_height - 13, f"Genome Clash   /   Deck {page_rows[0].deck}")
+        number = page_rows[0].deck
+        theme = THEMES[number - 1]["name"]
+        c.drawCentredString(page_width / 2, page_height - 13, f"Genome Clash   /   Deck {number}   /   {theme}")
         for idx, row in enumerate(page_rows):
             col = idx % COLS
             row_idx = idx // COLS
@@ -522,9 +526,6 @@ def main() -> int:
     if args.split:
         for number, group in enumerate(groups, 1):
             build_pdf(group, output.with_name(f"genome-clash-deck-{number}.pdf"), True)
-        # All changes from the first 54-card edition are on the second sheets.
-        replacements = [row for group in groups for row in group[COLS * ROWS:]]
-        build_pdf(replacements, output.with_name("genome-clash-clinical-update.pdf"), True)
     if args.press:
         build_press(rows, Path(args.press))
     print(f"Wrote PDF to {args.output}")

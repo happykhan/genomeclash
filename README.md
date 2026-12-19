@@ -65,9 +65,8 @@ npm run build-pdf
 ```
 
 The three numbered A4 PDFs each contain 18 different species on two sheets.
-The combined PDF uses six sheets. The clinical update PDF replaces only the second
-sheet of each original 18-card deck. Keep the first nine accessions of each deck
-in order for compatibility. Print long-edge duplex at 100%. The press PDF alternates
+Theme names live in `data/themes.json`. The combined PDF uses six sheets.
+Print long-edge duplex at 100%. The press PDF alternates
 individual fronts and backs at 63.5 × 88.9 mm trim with 3 mm bleed and crop marks.
 Both embed the project fonts. The press artwork uses RGB; confirm the printer's
 required colour profile and proof a card before a full run. The Helix Ace SVG

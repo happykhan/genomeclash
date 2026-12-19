@@ -5,7 +5,7 @@ export default function HowToPlayPage() {
     <section className="about">
       <h1>How to play</h1>
       <p>
-        Pick Deck 1, 2 or 3 to play with 18 cards, or choose All to mix all 54.
+        Pick a theme to play with 18 cards, or choose All to mix all 54.
         Each selection has its own score. On two phones, choose the same deck.
       </p>
       <p>

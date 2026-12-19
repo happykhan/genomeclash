@@ -1,6 +1,7 @@
 import cards from "../../public/data/genomes.json";
+import themes from "../../data/themes.json";
 
-export const decks = [cards, ...[1, 2, 3].map((n) => cards.filter((c) => c.deck === n))];
+export const decks = [cards, ...themes.map((_, i) => cards.filter((c) => c.deck === i + 1))];
 
 export default function DeckSelect({ value, onChange }: { value: number; onChange: (n: number) => void }) {
   return (
@@ -12,7 +13,7 @@ export default function DeckSelect({ value, onChange }: { value: number; onChang
     >
       {decks.map((group, i) => (
         <option key={i} value={i}>
-          {i ? `Deck ${i}` : "All"} · {group.length}
+          {i ? `${i}. ${themes[i - 1].short}` : `All · ${group.length}`}
         </option>
       ))}
     </select>

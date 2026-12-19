@@ -65,7 +65,7 @@
     "bioproject": "PRJNA633568",
     "biosample": "SAMN14886864",
     "who_priority": false,
-    "deck": 3
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -99,7 +99,7 @@
     "bioproject": "PRJDB8163",
     "biosample": "SAMD00166968",
     "who_priority": false,
-    "deck": 3
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -133,7 +133,7 @@
     "bioproject": "PRJDB9563",
     "biosample": "SAMD00217348",
     "who_priority": false,
-    "deck": 1
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -150,7 +150,7 @@
     "bioproject": "PRJNA226",
     "biosample": "SAMN01911278",
     "who_priority": false,
-    "deck": 2
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -167,7 +167,7 @@
     "bioproject": "PRJNA78789",
     "biosample": "SAMN02602959",
     "who_priority": false,
-    "deck": 3
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -218,7 +218,7 @@
     "bioproject": "PRJNA241",
     "biosample": "SAMN02604315",
     "who_priority": false,
-    "deck": 2
+    "deck": 1
   },
   {
     "gram_stain": "Gram-positive",
@@ -252,7 +252,7 @@
     "bioproject": "PRJNA78",
     "biosample": "SAMEA1705932",
     "who_priority": false,
-    "deck": 3
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -269,7 +269,7 @@
     "bioproject": "PRJNA225",
     "biosample": "SAMN02604091",
     "who_priority": false,
-    "deck": 3
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -303,7 +303,7 @@
     "bioproject": "PRJNA233",
     "biosample": "SAMN02603995",
     "who_priority": false,
-    "deck": 2
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -337,7 +337,7 @@
     "bioproject": "PRJNA224",
     "biosample": "SAMEA3138326",
     "who_priority": false,
-    "deck": 3
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -354,7 +354,7 @@
     "bioproject": "PRJNA57",
     "biosample": "SAMEA3138319",
     "who_priority": false,
-    "deck": 2
+    "deck": 1
   },
   {
     "gram_stain": "Gram-positive",
@@ -371,7 +371,7 @@
     "bioproject": "PRJNA242",
     "biosample": "SAMEA1705940",
     "who_priority": false,
-    "deck": 1
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -388,7 +388,7 @@
     "bioproject": "PRJNA45",
     "biosample": null,
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "No cell wall",
@@ -405,7 +405,7 @@
     "bioproject": "PRJNA97",
     "biosample": "SAMN02603983",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -422,7 +422,7 @@
     "bioproject": "PRJNA34",
     "biosample": "SAMEA1705942",
     "who_priority": false,
-    "deck": 1
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -473,7 +473,7 @@
     "bioproject": "PRJNA8",
     "biosample": null,
     "who_priority": false,
-    "deck": 3
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -490,7 +490,7 @@
     "bioproject": "PRJNA408",
     "biosample": "SAMN02604096",
     "who_priority": false,
-    "deck": 3
+    "deck": 1
   },
   {
     "gram_stain": "Gram-positive",
@@ -507,7 +507,7 @@
     "bioproject": "PRJNA29859",
     "biosample": "SAMN02603540",
     "who_priority": false,
-    "deck": 2
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -524,7 +524,7 @@
     "bioproject": "PRJNA219",
     "biosample": "SAMN02603991",
     "who_priority": false,
-    "deck": 1
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -541,7 +541,7 @@
     "bioproject": "PRJNA9636",
     "biosample": "SAMN02603386",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -558,7 +558,7 @@
     "bioproject": "PRJNA41",
     "biosample": "SAMN02603970",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -575,7 +575,7 @@
     "bioproject": "PRJNA16313",
     "biosample": "SAMN02604150",
     "who_priority": true,
-    "deck": 1
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -592,7 +592,7 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN16357575",
     "who_priority": false,
-    "deck": 3
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -609,7 +609,7 @@
     "bioproject": "PRJNA515334",
     "biosample": "SAMN10738425",
     "who_priority": false,
-    "deck": 1
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -643,7 +643,7 @@
     "bioproject": "PRJNA513394",
     "biosample": "SAMN10712293",
     "who_priority": false,
-    "deck": 3
+    "deck": 1
   },
   {
     "gram_stain": "Gram-negative",
@@ -660,7 +660,7 @@
     "bioproject": "PRJDA19051",
     "biosample": "SAMD00060922",
     "who_priority": false,
-    "deck": 1
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -677,7 +677,7 @@
     "bioproject": "PRJDB8042",
     "biosample": "SAMD00169823",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -694,7 +694,7 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA3614267",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -745,7 +745,7 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA4076727",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -762,7 +762,7 @@
     "bioproject": "PRJNA981493",
     "biosample": "SAMN35676739",
     "who_priority": false,
-    "deck": 1
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -779,7 +779,7 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA3594357",
     "who_priority": false,
-    "deck": 2
+    "deck": 3
   },
   {
     "gram_stain": "Gram-negative",
@@ -796,7 +796,7 @@
     "bioproject": "PRJNA759338",
     "biosample": "SAMN21163376",
     "who_priority": false,
-    "deck": 1
+    "deck": 2
   },
   {
     "gram_stain": "Gram-negative",
@@ -830,7 +830,7 @@
     "bioproject": "PRJNA704481",
     "biosample": "SAMN18042968",
     "who_priority": false,
-    "deck": 1
+    "deck": 3
   },
   {
     "gram_stain": "Gram-positive",
@@ -847,7 +847,7 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN03996285",
     "who_priority": false,
-    "deck": 3
+    "deck": 2
   },
   {
     "gram_stain": "Gram-positive",
@@ -898,7 +898,7 @@
     "bioproject": "PRJNA70",
     "biosample": "SAMN02603978",
     "who_priority": false,
-    "deck": 3
+    "deck": 1
   },
   {
     "gram_stain": "Gram-positive",
@@ -915,6 +915,6 @@
     "bioproject": "PRJNA330",
     "biosample": "SAMN02604013",
     "who_priority": false,
-    "deck": 1
+    "deck": 2
   }
 ]
