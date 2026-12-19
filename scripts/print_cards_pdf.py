@@ -46,7 +46,7 @@ def hex_color(value: str) -> colors.Color:
 @dataclass
 class GenomeRow:
     species: str
-    species_ani: str | None
+    display_species: str | None
     assembly_accession: str | None
     strain: str | None
     display_strain_name: str | None
@@ -81,7 +81,7 @@ def load_rows(path: Path) -> List[GenomeRow]:
         rows.append(
             GenomeRow(
                 species=row.get("species", "Unknown"),
-                species_ani=row.get("species_ani"),
+                display_species=row.get("display_species"),
                 assembly_accession=row.get("assembly_accession"),
                 strain=row.get("strain"),
                 display_strain_name=row.get("display_strain_name"),
@@ -200,10 +200,10 @@ def gram_pill_colors(key: str) -> tuple[colors.Color, colors.Color]:
 def phylum_colors(phylum: str) -> tuple[colors.Color, colors.Color]:
     key = phylum.strip().lower()
     palette = {
-        "firmicutes": (colors.Color(0.13, 0.42, 0.36, alpha=0.16), hex_color("1f4f44")),
-        "proteobacteria": (colors.Color(0.75, 0.43, 0.13, alpha=0.16), hex_color("6d3e11")),
-        "actinobacteria": (colors.Color(0.81, 0.29, 0.28, alpha=0.16), hex_color("6a1f1e")),
-        "bacteroidetes": (colors.Color(0.15, 0.51, 0.67, alpha=0.16), hex_color("0c4f68")),
+        "bacillota": (colors.Color(0.13, 0.42, 0.36, alpha=0.16), hex_color("1f4f44")),
+        "pseudomonadota": (colors.Color(0.75, 0.43, 0.13, alpha=0.16), hex_color("6d3e11")),
+        "actinomycetota": (colors.Color(0.81, 0.29, 0.28, alpha=0.16), hex_color("6a1f1e")),
+        "bacteroidota": (colors.Color(0.15, 0.51, 0.67, alpha=0.16), hex_color("0c4f68")),
         "campylobacterota": (colors.Color(0.21, 0.56, 0.42, alpha=0.16), hex_color("1f5a43")),
         "chlamydiota": (colors.Color(0.69, 0.54, 0.19, alpha=0.16), hex_color("6a4e12")),
         "mycoplasmatota": (colors.Color(0.47, 0.5, 0.53, alpha=0.16), hex_color("3f454b")),
@@ -242,7 +242,7 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     # Title
     title_x = x + padding
     title_y = y + CARD_HEIGHT - padding - 10 - top_offset
-    display_species = row.species_ani or row.species
+    display_species = row.display_species or row.species
     phylum = row.phylum or "Unknown phylum"
     phylum_bg, phylum_text = phylum_colors(phylum)
 
@@ -273,18 +273,23 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     c.setFillColor(ink)
     c.setFont(FONT_DISPLAY_BOLD, 11)
     title_lines = wrap_text(display_species, FONT_DISPLAY_BOLD, 11, CARD_WIDTH - 2 * padding)
-    for line in title_lines[:2]:
+    if len(title_lines) > 2:
+        raise ValueError(f"Species name too long: {display_species}")
+    for line in title_lines:
         draw_italic_line(c, title_x, title_y, line, FONT_DISPLAY_BOLD, 11)
         title_y -= 13
 
     subtitle = row.assembly_accession or "Reference genome"
     strain = row.display_strain_name or row.strain
-    if strain:
-        subtitle = f"{subtitle} • {strain}"
     c.setFillColor(ink_soft)
     c.setFont(FONT_MONO, 8.2)
-    subtitle_lines = wrap_text(subtitle, FONT_MONO, 8.2, CARD_WIDTH - 2 * padding)
-    for line in subtitle_lines[:2]:
+    subtitle_lines = [subtitle]
+    if strain:
+        combined = f"{subtitle} • {strain}"
+        subtitle_lines = [combined] if stringWidth(combined, FONT_MONO, 8.2) <= CARD_WIDTH - 2 * padding else [subtitle, strain]
+    if any(stringWidth(line, FONT_MONO, 8.2) > CARD_WIDTH - 2 * padding for line in subtitle_lines):
+        raise ValueError(f"Strain label too long: {subtitle}")
+    for line in subtitle_lines:
         c.drawString(title_x, title_y, line)
         title_y -= 10
 
@@ -321,9 +326,12 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
     factoid_text = row.factoid or "Factoid coming soon."
     c.setFillColor(ink)
     c.setFont(FONT_BODY, 8.2)
-    lines = wrap_text(factoid_text, FONT_BODY, 8.2, CARD_WIDTH - 2 * padding - 6)
+    width = CARD_WIDTH - 2 * padding - 8
+    lines = wrap_text(factoid_text, FONT_BODY, 8.2, width)
+    if len(lines) > 4 or any(stringWidth(line, FONT_BODY, 8.2) > width for line in lines):
+        raise ValueError(f"Factoid too long for {row.assembly_accession}")
     text_y = factoid_y + factoid_height - 12
-    for line in lines[:3]:
+    for line in lines:
         c.drawString(x + padding + 4, text_y, line)
         text_y -= 11
 

@@ -21,7 +21,7 @@ export const stats = {
   ],
   is_elements_per_mb: [
     "IS elements / Mb",
-    "Insertion sequences are small mobile DNA segments. This is their count per million base pairs, so genomes of different sizes can be compared.",
+    "Insertion sequences are small mobile DNA segments. This estimate counts matching annotations per million base pairs. Some repeats may be unrelated, and multiple annotations can describe one element.",
   ],
   release_date: [
     "Release date",
@@ -42,7 +42,8 @@ export type Card = Record<Stat, number | string | null> & {
   who_priority?: boolean | string | null;
   factoid?: string | null;
 };
-export const nameOf = (c: Card) => c.display_species || c.species_ani || c.species;
+// An ANI match can identify a related species instead of the deposited organism.
+export const nameOf = (c: Card) => c.display_species || c.species;
 export const rule = (key: Stat) => (key === "release_date" ? "Oldest date wins" : "Higher value wins");
 export function display(c: Card, key: Stat) {
   const value = c[key];

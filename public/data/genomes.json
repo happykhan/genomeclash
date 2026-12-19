@@ -7,7 +7,7 @@
     "release_date": "2006-02-18",
     "strain": "NCTC 8325",
     "species_ani": "Staphylococcus aureus",
-    "display_species": null,
+    "display_species": "Staphylococcus aureus",
     "display_strain_name": null,
     "genome_size_mb": 2.821,
     "total_cdss": 2767,
@@ -18,8 +18,9 @@
     "is_elements_per_mb": 0.709,
     "factoid": "Gram-positive coccus commonly used as a laboratory strain for studying staphylococcal biology.",
     "taxid_input": "1280",
-    "phylum": "Firmicutes",
-    "gram_stain": "Gram-positive"
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false
   },
   {
     "species": "Streptococcus pneumoniae",
@@ -29,8 +30,8 @@
     "release_date": "2015-03-22",
     "strain": "NCTC7465",
     "species_ani": "Streptococcus pneumoniae",
-    "display_species": null,
-    "display_strain_name": null,
+    "display_species": "Streptococcus pneumoniae",
+    "display_strain_name": "NCTC 7465",
     "genome_size_mb": 2.111,
     "total_cdss": 1930,
     "pseudogenes": 187,
@@ -40,9 +41,9 @@
     "is_elements_per_mb": 37.897,
     "factoid": "Encapsulated bacterium associated with pneumonia and meningitis.",
     "taxid_input": "1313",
-    "phylum": "Firmicutes",
+    "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": true
+    "who_priority": false
   },
   {
     "species": "Enterococcus faecium",
@@ -52,7 +53,7 @@
     "release_date": "2020-02-05",
     "strain": "SRR24",
     "species_ani": "Enterococcus faecium",
-    "display_species": null,
+    "display_species": "Enterococcus faecium",
     "display_strain_name": null,
     "genome_size_mb": 2.919,
     "total_cdss": 2722,
@@ -61,10 +62,11 @@
     "gc_content_pct": 37.88,
     "is_elements": 142,
     "is_elements_per_mb": 48.643,
-    "factoid": "Gut commensal that can cause hospital-acquired infections and is known for antibiotic resistance.",
+    "factoid": "Often found in the gut, this species can also cause hospital infections.",
     "taxid_input": "1352",
-    "phylum": "Firmicutes",
-    "gram_stain": "Gram-positive"
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false
   },
   {
     "species": "Campylobacter armoricus",
@@ -74,7 +76,7 @@
     "release_date": "2020-06-24",
     "strain": "CCUG 73571",
     "species_ani": "Campylobacter armoricus",
-    "display_species": null,
+    "display_species": "Campylobacter armoricus",
     "display_strain_name": null,
     "genome_size_mb": 1.643,
     "total_cdss": 1595,
@@ -83,10 +85,11 @@
     "gc_content_pct": 28.58,
     "is_elements": 0,
     "is_elements_per_mb": 0.0,
-    "factoid": "Campylobacter species associated with animal hosts and foodborne transmission.",
+    "factoid": "First described from surface water and human stool samples in Brittany, France.",
     "taxid_input": "194",
     "phylum": "Campylobacterota",
-    "gram_stain": "Gram-negative"
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Pseudomonas aeruginosa PAO1",
@@ -96,7 +99,7 @@
     "release_date": "2006-07-24",
     "strain": "PAO1",
     "species_ani": "Pseudomonas aeruginosa",
-    "display_species": null,
+    "display_species": "Pseudomonas aeruginosa",
     "display_strain_name": null,
     "genome_size_mb": 6.264,
     "total_cdss": 5572,
@@ -107,8 +110,9 @@
     "is_elements_per_mb": 1.117,
     "factoid": "Opportunistic pathogen and model strain for studying biofilms and antibiotic resistance.",
     "taxid_input": "287",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Enterobacter asburiae",
@@ -118,7 +122,7 @@
     "release_date": "2019-05-14",
     "strain": "17Nkhm-UP2",
     "species_ani": "Enterobacter asburiae",
-    "display_species": null,
+    "display_species": "Enterobacter asburiae",
     "display_strain_name": null,
     "genome_size_mb": 4.768,
     "total_cdss": 4400,
@@ -129,8 +133,9 @@
     "is_elements_per_mb": 4.823,
     "factoid": "Member of the Enterobacter cloacae complex; can be an opportunistic pathogen.",
     "taxid_input": "354276",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Acinetobacter baumannii",
@@ -140,7 +145,7 @@
     "release_date": "2019-10-16",
     "strain": "ATCC 19606",
     "species_ani": "Acinetobacter baumannii",
-    "display_species": null,
+    "display_species": "Acinetobacter baumannii",
     "display_strain_name": null,
     "genome_size_mb": 3.999,
     "total_cdss": 3683,
@@ -149,10 +154,11 @@
     "gc_content_pct": 39.15,
     "is_elements": 9,
     "is_elements_per_mb": 2.25,
-    "factoid": "Opportunistic pathogen notable for survival on surfaces and multidrug resistance.",
+    "factoid": "This species can persist on surfaces. Some strains resist several antibiotics.",
     "taxid_input": "470",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Neisseria gonorrhoeae",
@@ -162,7 +168,7 @@
     "release_date": "2020-05-01",
     "strain": "TUM19854",
     "species_ani": "Neisseria gonorrhoeae",
-    "display_species": null,
+    "display_species": "Neisseria gonorrhoeae",
     "display_strain_name": null,
     "genome_size_mb": 2.172,
     "total_cdss": 1969,
@@ -173,8 +179,9 @@
     "is_elements_per_mb": 37.757,
     "factoid": "Causative agent of gonorrhea; a human-specific pathogen.",
     "taxid_input": "485",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Escherichia coli O157:H7 str. Sakai",
@@ -195,8 +202,9 @@
     "is_elements_per_mb": 28.42,
     "factoid": "Shiga toxin\u2013producing E. coli associated with severe foodborne illness.",
     "taxid_input": "562",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Klebsiella pneumoniae subsp. pneumoniae HS11286",
@@ -206,7 +214,7 @@
     "release_date": "2011-12-27",
     "strain": "HS11286",
     "species_ani": "Klebsiella pneumoniae",
-    "display_species": null,
+    "display_species": "Klebsiella pneumoniae",
     "display_strain_name": null,
     "genome_size_mb": 5.682,
     "total_cdss": 5779,
@@ -217,8 +225,9 @@
     "is_elements_per_mb": 10.383,
     "factoid": "Opportunistic pathogen associated with pneumonia and bloodstream infections.",
     "taxid_input": "573",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Shigella dysenteriae",
@@ -228,7 +237,7 @@
     "release_date": "2022-02-22",
     "strain": "SWHEFF_49",
     "species_ani": "Escherichia coli",
-    "display_species": null,
+    "display_species": "Shigella dysenteriae",
     "display_strain_name": null,
     "genome_size_mb": 5.193,
     "total_cdss": 4748,
@@ -239,8 +248,9 @@
     "is_elements_per_mb": 17.717,
     "factoid": "Pathogen that causes bacillary dysentery; highly infectious.",
     "taxid_input": "620",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Haemophilus influenzae",
@@ -250,7 +260,7 @@
     "release_date": "2021-11-03",
     "strain": "FDAARGOS_1560",
     "species_ani": "Haemophilus influenzae",
-    "display_species": null,
+    "display_species": "Haemophilus influenzae",
     "display_strain_name": null,
     "genome_size_mb": 1.891,
     "total_cdss": 1756,
@@ -261,8 +271,9 @@
     "is_elements_per_mb": 3.702,
     "factoid": "Human respiratory tract bacterium that can cause invasive disease in some strains.",
     "taxid_input": "727",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Salmonella enterica subsp. enterica serovar Typhimurium str. LT2",
@@ -272,8 +283,8 @@
     "release_date": "2016-01-13",
     "strain": "LT2",
     "species_ani": "Salmonella enterica",
-    "display_species": null,
-    "display_strain_name": null,
+    "display_species": "Salmonella enterica",
+    "display_strain_name": "Typhimurium LT2",
     "genome_size_mb": 4.951,
     "total_cdss": 4554,
     "pseudogenes": 39,
@@ -283,8 +294,9 @@
     "is_elements_per_mb": 5.251,
     "factoid": "Model strain for studying Salmonella pathogenesis and metabolism.",
     "taxid_input": "90371",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Bacillus subtilis subsp. subtilis str. 168",
@@ -294,7 +306,7 @@
     "release_date": "2009-08-12",
     "strain": "168",
     "species_ani": "Bacillus subtilis",
-    "display_species": null,
+    "display_species": "Bacillus subtilis",
     "display_strain_name": null,
     "genome_size_mb": 4.216,
     "total_cdss": 4237,
@@ -305,8 +317,9 @@
     "is_elements_per_mb": 6.642,
     "factoid": "Gram-positive soil bacterium widely used as a model organism for studying sporulation and gene regulation.",
     "taxid_input": "1423",
-    "phylum": "Firmicutes",
-    "gram_stain": "Gram-positive"
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false
   },
   {
     "species": "Clostridioides difficile 630",
@@ -316,7 +329,7 @@
     "release_date": "2017-09-29",
     "strain": "630",
     "species_ani": "Clostridioides difficile",
-    "display_species": null,
+    "display_species": "Clostridioides difficile",
     "display_strain_name": null,
     "genome_size_mb": 4.298,
     "total_cdss": 3806,
@@ -327,8 +340,9 @@
     "is_elements_per_mb": 6.282,
     "factoid": "Anaerobic spore-forming bacterium that causes antibiotic-associated diarrhea and colitis.",
     "taxid_input": "1496",
-    "phylum": "Firmicutes",
-    "gram_stain": "Gram-positive"
+    "phylum": "Bacillota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false
   },
   {
     "species": "Escherichia coli str. K-12 substr. MG1655",
@@ -338,7 +352,7 @@
     "release_date": "2013-11-03",
     "strain": "K-12 substr. MG1655",
     "species_ani": "Escherichia coli",
-    "display_species": null,
+    "display_species": "Escherichia coli",
     "display_strain_name": null,
     "genome_size_mb": 4.642,
     "total_cdss": 4290,
@@ -349,8 +363,9 @@
     "is_elements_per_mb": 24.345,
     "factoid": "Non-pathogenic laboratory strain that is one of the most extensively studied organisms in biology.",
     "taxid_input": "562",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Vibrio cholerae O1 biovar El Tor str. N16961",
@@ -360,7 +375,7 @@
     "release_date": "2001-09-18",
     "strain": "N16961",
     "species_ani": "Vibrio cholerae",
-    "display_species": null,
+    "display_species": "Vibrio cholerae",
     "display_strain_name": null,
     "genome_size_mb": 4.033,
     "total_cdss": 3485,
@@ -369,10 +384,11 @@
     "gc_content_pct": 47.49,
     "is_elements": 28,
     "is_elements_per_mb": 6.942,
-    "factoid": "Causative agent of cholera known for producing cholera toxin and causing severe watery diarrhea.",
+    "factoid": "Some strains cause cholera, an illness that can lead to severe watery diarrhoea.",
     "taxid_input": "666",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Helicobacter pylori 26695",
@@ -382,7 +398,7 @@
     "release_date": "2001-09-18",
     "strain": "26695",
     "species_ani": "Helicobacter pylori",
-    "display_species": null,
+    "display_species": "Helicobacter pylori",
     "display_strain_name": null,
     "genome_size_mb": 1.668,
     "total_cdss": 1450,
@@ -393,8 +409,9 @@
     "is_elements_per_mb": 5.996,
     "factoid": "Spiral-shaped bacterium that colonizes the human stomach and is linked to ulcers and gastric cancer.",
     "taxid_input": "210",
-    "phylum": "Proteobacteria",
-    "gram_stain": "Gram-negative"
+    "phylum": "Campylobacterota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Bacteroides fragilis NCTC 9343",
@@ -404,7 +421,7 @@
     "release_date": "2005-03-03",
     "strain": "NCTC 9343",
     "species_ani": "Bacteroides fragilis",
-    "display_species": null,
+    "display_species": "Bacteroides fragilis",
     "display_strain_name": null,
     "genome_size_mb": 5.242,
     "total_cdss": 4160,
@@ -413,10 +430,11 @@
     "gc_content_pct": 43.11,
     "is_elements": 20,
     "is_elements_per_mb": 3.816,
-    "factoid": "Common gut commensal that plays a role in digestion but can cause infections if displaced from the intestine.",
+    "factoid": "Usually lives in the gut but can cause infections elsewhere in the body.",
     "taxid_input": "817",
-    "phylum": "Bacteroidetes",
-    "gram_stain": "Gram-negative"
+    "phylum": "Bacteroidota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Mycobacterium tuberculosis H37Rv",
@@ -426,7 +444,7 @@
     "release_date": "2013-02-01",
     "strain": "H37Rv",
     "species_ani": "Mycobacterium tuberculosis",
-    "display_species": null,
+    "display_species": "Mycobacterium tuberculosis",
     "display_strain_name": null,
     "genome_size_mb": 4.412,
     "total_cdss": 3906,
@@ -437,8 +455,9 @@
     "is_elements_per_mb": 80.471,
     "factoid": "Slow-growing pathogen responsible for tuberculosis and a key reference strain in TB research.",
     "taxid_input": "1773",
-    "phylum": "Actinobacteria",
-    "gram_stain": "Acid-fast"
+    "phylum": "Actinomycetota",
+    "gram_stain": "Acid-fast",
+    "who_priority": false
   },
   {
     "species": "Rhodopseudomonas palustris CGA009",
@@ -458,9 +477,10 @@
     "is_elements": 15,
     "is_elements_per_mb": 2.743,
     "factoid": "Versatile photosynthetic bacterium used to study carbon and nitrogen fixation.",
-    "taxid_input": "1717",
-    "phylum": "Actinobacteria",
-    "gram_stain": "Gram-positive"
+    "taxid_input": "1076",
+    "phylum": "Pseudomonadota",
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Streptomyces coelicolor A3(2)",
@@ -470,7 +490,7 @@
     "release_date": "2003-05-06",
     "strain": "A3(2)",
     "species_ani": "Streptomyces violaceolatus",
-    "display_species": null,
+    "display_species": "Streptomyces coelicolor",
     "display_strain_name": null,
     "genome_size_mb": 9.055,
     "total_cdss": 7996,
@@ -481,8 +501,9 @@
     "is_elements_per_mb": 11.927,
     "factoid": "Soil-dwelling bacterium famous for producing antibiotics and for its complex developmental life cycle.",
     "taxid_input": "1902",
-    "phylum": "Actinobacteria",
-    "gram_stain": "Gram-positive"
+    "phylum": "Actinomycetota",
+    "gram_stain": "Gram-positive",
+    "who_priority": false
   },
   {
     "species": "Chlamydia trachomatis D/UW-3/CX",
@@ -492,7 +513,7 @@
     "release_date": "2001-09-13",
     "strain": "D/UW-3/CX",
     "species_ani": "Chlamydia trachomatis",
-    "display_species": null,
+    "display_species": "Chlamydia trachomatis",
     "display_strain_name": null,
     "genome_size_mb": 1.043,
     "total_cdss": 887,
@@ -504,7 +525,8 @@
     "factoid": "Obligate intracellular pathogen and leading cause of bacterial sexually transmitted infections worldwide.",
     "taxid_input": "813",
     "phylum": "Chlamydiota",
-    "gram_stain": "Gram-negative"
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Mycoplasmoides genitalium G37",
@@ -514,8 +536,8 @@
     "release_date": "2006-01-09",
     "strain": "G-37",
     "species_ani": "Mycoplasmoides genitalium",
-    "display_species": null,
-    "display_strain_name": null,
+    "display_species": "Mycoplasmoides genitalium",
+    "display_strain_name": "G37",
     "genome_size_mb": 0.58,
     "total_cdss": 504,
     "pseudogenes": 20,
@@ -523,10 +545,11 @@
     "gc_content_pct": 31.69,
     "is_elements": 0,
     "is_elements_per_mb": 0.0,
-    "factoid": "Extremely small bacterium with a minimal genome used to study the limits of cellular life.",
+    "factoid": "Its tiny genome has helped scientists study how few genes a cell needs.",
     "taxid_input": "243273",
     "phylum": "Mycoplasmatota",
-    "gram_stain": "No cell wall"
+    "gram_stain": "No cell wall",
+    "who_priority": false
   },
   {
     "species": "Yersinia pestis CO92",
@@ -536,7 +559,7 @@
     "release_date": "2001-10-15",
     "strain": "CO92",
     "species_ani": "Yersinia pestis",
-    "display_species": null,
+    "display_species": "Yersinia pestis",
     "display_strain_name": null,
     "genome_size_mb": 4.83,
     "total_cdss": 4094,
@@ -545,10 +568,11 @@
     "gc_content_pct": 47.64,
     "is_elements": 250,
     "is_elements_per_mb": 51.761,
-    "factoid": "Plague-causing bacterium responsible for historic pandemics.",
+    "factoid": "This species causes plague and was responsible for the Black Death.",
     "taxid_input": "632",
     "phylum": "Pseudomonadota",
-    "gram_stain": "Gram-negative"
+    "gram_stain": "Gram-negative",
+    "who_priority": false
   },
   {
     "species": "Listeria monocytogenes EGD-e",
@@ -558,7 +582,7 @@
     "release_date": "2003-05-06",
     "strain": "EGD-e",
     "species_ani": "Listeria monocytogenes",
-    "display_species": null,
+    "display_species": "Listeria monocytogenes",
     "display_strain_name": null,
     "genome_size_mb": 2.945,
     "total_cdss": 2867,
@@ -569,9 +593,9 @@
     "is_elements_per_mb": 2.717,
     "factoid": "Foodborne pathogen that grows at low temperatures and infects humans.",
     "taxid_input": "1639",
-    "phylum": "Firmicutes",
+    "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
-    "who_priority": true
+    "who_priority": false
   },
   {
     "species": "Legionella pneumophila subsp. pneumophila str. Philadelphia 1",
@@ -581,7 +605,7 @@
     "release_date": "2004-09-29",
     "strain": "Philadelphia 1",
     "species_ani": "Legionella pneumophila",
-    "display_species": null,
+    "display_species": "Legionella pneumophila",
     "display_strain_name": null,
     "genome_size_mb": 3.398,
     "total_cdss": 2976,
@@ -592,7 +616,7 @@
     "is_elements_per_mb": 10.301,
     "factoid": "Waterborne pathogen that causes Legionnaires' disease.",
     "taxid_input": "446",
-    "phylum": "Proteobacteria",
+    "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
     "who_priority": false
   },
@@ -604,7 +628,7 @@
     "release_date": "2001-09-27",
     "strain": "NCTC 11168",
     "species_ani": "Campylobacter jejuni",
-    "display_species": null,
+    "display_species": "Campylobacter jejuni",
     "display_strain_name": null,
     "genome_size_mb": 1.641,
     "total_cdss": 1572,
@@ -627,7 +651,7 @@
     "release_date": "2003-04-23",
     "strain": "2457T",
     "species_ani": "Shigella flexneri",
-    "display_species": null,
+    "display_species": "Shigella flexneri",
     "display_strain_name": null,
     "genome_size_mb": 4.599,
     "total_cdss": 3834,
@@ -638,9 +662,9 @@
     "is_elements_per_mb": 111.32,
     "factoid": "Highly infectious pathogen causing bacillary dysentery.",
     "taxid_input": "623",
-    "phylum": "Proteobacteria",
+    "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
-    "who_priority": true
+    "who_priority": false
   },
   {
     "species": "Clostridium botulinum A2 str. Kyoto",
@@ -650,7 +674,7 @@
     "release_date": "2009-04-15",
     "strain": "Kyoto",
     "species_ani": "Clostridium botulinum",
-    "display_species": null,
+    "display_species": "Clostridium botulinum",
     "display_strain_name": null,
     "genome_size_mb": 4.155,
     "total_cdss": 3783,
@@ -659,9 +683,9 @@
     "gc_content_pct": 28.21,
     "is_elements": 12,
     "is_elements_per_mb": 2.888,
-    "factoid": "Bacterium that produces botulinum toxin - one of the most potent known.",
+    "factoid": "This bacterium produces a neurotoxin that causes botulism.",
     "taxid_input": "1491",
-    "phylum": "Firmicutes",
+    "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
     "who_priority": false
   },
@@ -673,7 +697,7 @@
     "release_date": "1999-12-22",
     "strain": "Rd KW20",
     "species_ani": "Haemophilus influenzae",
-    "display_species": null,
+    "display_species": "Haemophilus influenzae",
     "display_strain_name": null,
     "genome_size_mb": 1.83,
     "total_cdss": 1604,
@@ -682,9 +706,9 @@
     "gc_content_pct": 38.15,
     "is_elements": 13,
     "is_elements_per_mb": 7.103,
-    "factoid": "Model strain of a human respiratory tract bacterium.",
-    "taxid_input": "672",
-    "phylum": "Proteobacteria",
+    "factoid": "In 1995, Rd became the first free-living organism with a fully sequenced genome.",
+    "taxid_input": "727",
+    "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
     "who_priority": false
   },
@@ -696,7 +720,7 @@
     "release_date": "2007-10-02",
     "strain": "Sheila Smith",
     "species_ani": "Rickettsia rickettsii",
-    "display_species": null,
+    "display_species": "Rickettsia rickettsii",
     "display_strain_name": null,
     "genome_size_mb": 1.258,
     "total_cdss": 1290,
@@ -707,7 +731,7 @@
     "is_elements_per_mb": 9.541,
     "factoid": "Tick-borne intracellular pathogen causing Rocky Mountain spotted fever.",
     "taxid_input": "780",
-    "phylum": "Proteobacteria",
+    "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
     "who_priority": false
   },
@@ -730,7 +754,7 @@
     "is_elements_per_mb": 14.759,
     "factoid": "Highly infectious intracellular pathogen that causes Q fever.",
     "taxid_input": "777",
-    "phylum": "Proteobacteria",
+    "phylum": "Pseudomonadota",
     "gram_stain": "Gram-negative",
     "who_priority": false
   },
@@ -742,8 +766,8 @@
     "release_date": "2006-02-11",
     "strain": "FPR3757",
     "species_ani": "Staphylococcus aureus",
-    "display_species": null,
-    "display_strain_name": null,
+    "display_species": "Staphylococcus aureus",
+    "display_strain_name": "USA300 FPR3757",
     "genome_size_mb": 2.917,
     "total_cdss": 2774,
     "pseudogenes": 82,
@@ -753,7 +777,7 @@
     "is_elements_per_mb": 11.997,
     "factoid": "Community-associated MRSA strain linked to severe skin infections.",
     "taxid_input": "1280",
-    "phylum": "Firmicutes",
+    "phylum": "Bacillota",
     "gram_stain": "Gram-positive",
     "who_priority": true
   }

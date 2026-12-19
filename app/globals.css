@@ -201,22 +201,22 @@ body {
   color: var(--ink-soft);
 }
 
-.phylum-firmicutes {
+.phylum-bacillota {
   background: rgba(32, 106, 93, 0.16);
   color: #1f4f44;
 }
 
-.phylum-proteobacteria {
+.phylum-pseudomonadota {
   background: rgba(190, 110, 34, 0.16);
   color: #6d3e11;
 }
 
-.phylum-actinobacteria {
+.phylum-actinomycetota {
   background: rgba(206, 74, 72, 0.16);
   color: #6a1f1e;
 }
 
-.phylum-bacteroidetes {
+.phylum-bacteroidota {
   background: rgba(37, 130, 170, 0.16);
   color: #0c4f68;
 }

@@ -105,7 +105,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--limit", type=int, default=1, help="Limit per taxid (default: 1).")
     parser.add_argument(
         "--out-json",
-        default="data/reference_genomes.json",
+        default="data/reference_candidates.json",
         help="Output JSON path (default: data/reference_genomes.json).",
     )
     parser.add_argument(

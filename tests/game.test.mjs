@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import cards from "../public/data/genomes.json" with { type: "json" };
+import references from "../data/reference_genomes.json" with { type: "json" };
 import {
   advance,
   balance,
@@ -9,9 +10,31 @@ import {
   display,
   finished,
   keys,
+  nameOf,
   score,
   start,
 } from "../app/game.ts";
+
+test("card identities come from the reviewed assembly records, never the ANI match", () => {
+  const byId = new Map(references.map(row => [row.assembly_accession, row]));
+  assert.equal(cards.length, byId.size);
+  assert.equal(new Set(cards.map(c => c.assembly_accession)).size, cards.length);
+  for (const card of cards) {
+    const ref = byId.get(card.assembly_accession);
+    assert.ok(ref);
+    for (const key of ["taxonomy_id", "taxid_input", "species", "phylum", "gram_stain", "who_priority"]) {
+      assert.equal(card[key], ref[key], `${card.assembly_accession}: ${key}`);
+    }
+    assert.ok(card.display_species && card.species.startsWith(card.display_species));
+    assert.equal(nameOf(card), card.display_species);
+    assert.equal(nameOf({...card, display_species: null}), card.species);
+  }
+  const cga = cards.find(c => c.strain === "CGA009");
+  assert.equal(cga.gram_stain, "Gram-negative");
+  assert.equal(cga.phylum, "Pseudomonadota");
+  assert.equal(cards.find(c => c.strain === "26695").phylum, "Campylobacterota");
+  assert.deepEqual(cards.filter(c => c.who_priority).map(c => c.strain), ["FPR3757"]);
+});
 
 test("comparisons use displayed precision, dates run backwards and missing values lose", () => {
   const a = { genome_size_mb: 1.234, release_date: "2000-01-01", total_cdss: 3 };

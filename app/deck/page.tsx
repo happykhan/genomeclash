@@ -3,11 +3,25 @@
 import { useState } from "react";
 import cards from "../../public/data/genomes.json";
 import GenomeCard from "../components/GenomeCard";
-import { balance, compare, display, keys, nameOf, stats } from "../game";
+import { balance, Card, compare, display, keys, nameOf, stats } from "../game";
 
 const ranking = balance(cards);
 const alphabetic = [...ranking].sort((a, b) => nameOf(a.card).localeCompare(nameOf(b.card)));
 const percent = (n: number) => `${(100 * n).toFixed(1)}%`;
+const formerNames: Record<string, string> = {
+  Bacillota: "Firmicutes",
+  Pseudomonadota: "Proteobacteria",
+  Actinomycetota: "Actinobacteria",
+  Bacteroidota: "Bacteroidetes",
+};
+
+function deckLabel(card: Card) {
+  const name = nameOf(card);
+  const strain = card.display_strain_name || card.strain;
+  return strain && cards.some((other) => other !== card && nameOf(other) === name)
+    ? `${name} · ${strain}`
+    : name;
+}
 
 export default function Deck() {
   const [query, setQuery] = useState("");
@@ -16,7 +30,10 @@ export default function Deck() {
   const [against, setAgainst] = useState("");
   const other = alphabetic.find((x) => x.card.assembly_accession === against);
   const matches = (ranked ? ranking : alphabetic).filter(({ card: c }) =>
-    [nameOf(c), c.species, c.strain, c.display_strain_name, c.phylum, c.assembly_accession, c.gram_stain]
+    [
+      nameOf(c), c.species, c.strain, c.display_strain_name, c.phylum,
+      formerNames[c.phylum ?? ""], c.assembly_accession, c.gram_stain,
+    ]
       .join(" ")
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
@@ -57,7 +74,7 @@ export default function Deck() {
                 setCurrent(item);
               }}
             >
-              <i>{nameOf(item.card)}</i> <span>{percent(item.rate)}</span>
+              <i>{deckLabel(item.card)}</i> <span>{percent(item.rate)}</span>
             </button>
           ))}
           {!matches.length && (
@@ -87,22 +104,22 @@ export default function Deck() {
             .filter((item) => item !== current)
             .map(({ card }) => (
               <option key={card.assembly_accession} value={card.assembly_accession}>
-                {nameOf(card)}
+                {deckLabel(card)}
               </option>
             ))}
         </select>
         {other ? (
           <div className="comparison" aria-live="polite">
             <h2>
-              <i>{nameOf(a)}</i> vs <i>{nameOf(other.card)}</i>
+              <i>{deckLabel(a)}</i> vs <i>{deckLabel(other.card)}</i>
             </h2>
             <table>
               <caption>Winning values are bold and marked ✓. Oldest release date wins.</caption>
               <thead>
                 <tr>
                   <th>Stat</th>
-                  <th>{nameOf(a)}</th>
-                  <th>{nameOf(other.card)}</th>
+                  <th>{deckLabel(a)}</th>
+                  <th>{deckLabel(other.card)}</th>
                 </tr>
               </thead>
               <tbody>

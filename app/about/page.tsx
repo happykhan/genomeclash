@@ -3,15 +3,26 @@ export default function AboutPage() {
     <section className="about">
       <h1>About Genome Clash</h1>
       <p>
-        Genome Clash is an educational genomics card game that transforms bacterial reference
-        genomes into interactive stat-comparison trading cards. Each card presents genome-derived
-        metrics—such as genome size, GC content, coding sequence counts, and mobile element density—
-        designed to make comparative genomics intuitive and engaging.
+        Genome Clash is an educational card game. Each card represents one bacterial strain.
+        The accession beneath its name identifies the exact genome assembly used for its stats.
       </p>
       <p>
-        All data are generated through an automated pipeline that retrieves bacterial reference
-        genomes from <a href="https://www.ncbi.nlm.nih.gov/refseq/" target="_blank" rel="noopener noreferrer">NCBI RefSeq</a>, computes metrics directly from genome sequences and annotations, and
-        compiles the results into a single structured dataset used by the app.
+        This edition uses a snapshot of <a href="https://www.ncbi.nlm.nih.gov/refseq/">NCBI RefSeq</a>.
+        It includes older versions for <i>Rhodopseudomonas palustris</i> CGA009 and <i>Coxiella burnetii</i> RSA 493.
+        RefSeq has suppressed the records for <i>Helicobacter pylori</i> 26695 and <i>Haemophilus influenzae</i> Rd KW20
+        because of numerous frameshifted proteins. Their annotation counts deserve extra caution.
+      </p>
+      <h2 className="howto-heading">Reading the labels</h2>
+      <p>
+        Names follow <a href="https://www.ncbi.nlm.nih.gov/taxonomy">NCBI Taxonomy</a>.
+        Older books may call Bacillota, Pseudomonadota, Actinomycetota and Bacteroidota
+        by their earlier names: Firmicutes, Proteobacteria, Actinobacteria and Bacteroidetes, respectively.
+        The classification of <a href="https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=100226"><i>Streptomyces coelicolor</i> A3(2)</a> is debated.
+      </p>
+      <p>
+        Gram labels describe typical cell envelopes. <i>Chlamydia</i>, <i>Rickettsia</i>, <i>Coxiella</i> and
+        <i> Legionella</i> can be difficult to see with a routine Gram stain. <i>Mycobacterium tuberculosis</i> is
+        acid-fast. <i>Mycoplasmoides genitalium</i>, also called <i>Mycoplasma genitalium</i>, lacks a cell wall.
       </p>
       <p>
         Genome Clash is intended for learning, exploration, and scientific curiosity. It is not

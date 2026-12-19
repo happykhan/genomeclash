@@ -28,8 +28,10 @@ export default function HowToPlayPage() {
       </p>
       <h2 className="howto-heading">Explore or print</h2>
       <p>
-        In the <Link href="/deck">deck explorer</Link>, tap stats to learn without playing. A star marks
-        WHO priority pathogens. For tabletop play, <Link href="/print-and-play">print the deck</Link>,
+        In the <Link href="/deck">deck explorer</Link>, tap stats to learn without playing. The star on
+        USA300 FPR3757 marks methicillin-resistant <i>Staphylococcus aureus</i> (MRSA), a
+        <a href="https://www.who.int/news/item/17-05-2024-who-updates-list-of-drug-resistant-bacteria-most-threatening-to-human-health"> WHO 2024 priority category</a>.
+        For tabletop play, <Link href="/print-and-play">print the deck</Link>,
         deal one card to each player per round and keep score on paper.
       </p>
     </section>

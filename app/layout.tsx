@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </header>
           <main className="site-main">{children}</main>
           <footer className="site-footer">
-            Educational project using NCBI reference genomes.
+            Educational project using NCBI genome records.
           </footer>
         </div>
       </body>

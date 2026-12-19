@@ -11,7 +11,7 @@ Genome Clash is a browser-based, educational genomics card game. It turns bacter
 - **Data pipeline**: `scripts/genome_metrics.py` downloads each referenced assembly, computes metrics from sequence + annotation files, and emits a single JSON/CSV table.
 - **Web app**: Next.js bundles the JSON deck at build time. Solo and two-phone matches save progress locally. The deck explorer supports search, side-by-side comparison and stat definitions.
 - **Print & play**: `scripts/print_cards_pdf.py` builds a ready-to-print PDF of all cards (A4, standard 2.5\" × 3.5\" size).
-- **Curation**: `data/curation.csv` provides optional display overrides and factoids keyed by assembly accession.
+- **Curation**: `data/reference_genomes.json` pins the 34 reviewed records, Gram labels and phyla. `data/curation.csv` provides species names, strain labels and factoids keyed by assembly accession. The ANI match is retained as metadata only.
 
 ## Cloudflare deployment
 
@@ -28,19 +28,20 @@ This is a manual deployment; pushing to GitHub does not publish.
 pixi install
 ```
 
-### 2) Build the reference table from taxids
+### 2) Review candidate records (optional)
 
 ```bash
-npm run taxid-summary -- --taxids taxids --out-json data/reference_genomes.json
+npm run taxid-summary -- --taxids taxids
 ```
 
-This produces the list of reference genome accessions and metadata used in the metrics step.
+The sample `taxids` list is separate from the published deck. Results go to
+`data/reference_candidates.json`. Check the organism, strain, taxonomy and Gram
+label before making any changes to the published selection.
 
 ### 3) Generate genome metrics
 
 ```bash
 npm run genome-metrics -- \
-  --limit 30 \
   --input-table data/reference_genomes.json \
   --out-json public/data/genomes.json \
   --out-csv data/genomes.csv
@@ -103,8 +104,8 @@ Plus additional metadata when available (assembly accession, taxonomy id, assemb
 - Data pipeline: `scripts/genome_metrics.py`
 
 ## End-to-end workflow
-1) Update `taxids` with your taxon IDs (one per line).
-2) Run `npm run taxid-summary -- --taxids taxids`.
+1) Review the pinned deck in `data/reference_genomes.json`.
+2) Check display names and factoids in `data/curation.csv`.
 3) Run `npm run genome-metrics -- --input-table data/reference_genomes.json`.
 4) Run the app (`npm run dev`) or build the PDF (`npm run build-pdf -- --include-backs`).
 - Curation: `data/curation.csv`
