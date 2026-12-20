@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function AboutPage() {
   return (
     <section className="about">
@@ -7,6 +9,9 @@ export default function AboutPage() {
         The accession beneath its name identifies the assembly used for the sequence statistics.
         The date comes from the original GenBank chromosome record, including earlier releases
         in sections. Tap GenBank release to see the source accession.
+      </p>
+      <p>
+        <Link href="/deck">Explore the deck</Link> to browse and compare cards.
       </p>
       <p>
         This edition uses a snapshot of <a href="https://www.ncbi.nlm.nih.gov/refseq/">NCBI RefSeq</a>.

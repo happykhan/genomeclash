@@ -34,7 +34,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
             <nav className="nav">
               <Link href="/">Play</Link>
-              <Link href="/deck">Deck</Link>
               <Link href="/about">About</Link>
               <Link href="/how-to-play">How to Play</Link>
               <Link href="/print-and-play">Print & Play</Link>
