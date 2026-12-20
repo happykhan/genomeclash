@@ -36,6 +36,29 @@ test("card identities come from the reviewed assembly records, never the ANI mat
   assert.deepEqual(cards.filter(c => c.who_priority).map(c => c.strain), ["FPR3757"]);
 });
 
+test("cards score the original GenBank date and retain assembly provenance", () => {
+  for (const c of cards) {
+    const ref = references.find(r => r.assembly_accession === c.assembly_accession);
+    assert.equal(c.assembly_release_date, ref.release_date);
+    assert.equal(c.release_date, ref.genbank_release_date);
+    assert.ok(c.genbank_accession && Number.isFinite(Date.parse(c.release_date)));
+  }
+  const sakai = cards.find(c => c.genbank_accession === "BA000007");
+  assert.equal(sakai.assembly_release_date, "2018-06-08");
+  assert.equal(display(sakai, "release_date"), "2001-03-07");
+  assert.equal(compare(sakai, { release_date: "2005-01-01" }, "release_date"), 1);
+  assert.equal(cards.find(c => c.genbank_accession === "AL111168").release_date, "2000-02-10");
+});
+
+test("scientific names in factoids are marked for italics without changing the text", () => {
+  for (const c of cards) {
+    const names = c.factoid.match(/E\. coli|Salmonella|Enterobacter cloacae/g) ?? [];
+    const parts = c.factoid_parts ?? [c.factoid];
+    assert.equal(parts.join(""), c.factoid);
+    assert.deepEqual(parts.filter((_, i) => i % 2), names);
+  }
+});
+
 test("three full duplex decks each have 18 species and a competitive stat per card", () => {
   assert.equal(cards.length, 54);
   for (const number of [1, 2, 3]) {

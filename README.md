@@ -104,7 +104,10 @@ Plus additional metadata when available (assembly accession, taxonomy id, assemb
 ## Notes
 - Densities use the full assembly length before rounding. Genes/Mb counts GFF `gene` rows and rounds down. RNA densities count the corresponding RNA features. Pseudogenes use the NCBI count or GFF `pseudogene` rows when absent.
 - Gene overlap uses consecutive pairs in coordinate order within each sequence, across both strands, without wrapping. Coding DNA is the union of CDS intervals with a protein ID, divided by assembly length.
-- Decimal stats round once to two places. The earliest assembly release wins.
+- Decimal stats round once to two places. The earliest GenBank release wins.
+- The reference table pins `genbank_accession` and `genbank_release_date`. Match chromosomes via NCBI Datasets `sequence_reports` and use NCBI Nucleotide ESummary `createdate` for the unversioned GenBank accession. Exclude plasmids and drafts. For multiple chromosomes use the date all were available. Where a complete set of earlier sections predates the merged record, `genbank_sections` identifies that set. Publication dates can differ.
+- The generated `release_date` is the scored date. `assembly_release_date` retains the assembly version date. Missing GenBank dates stay unscored.
+- In curation CSV factoids, enclose scientific names in asterisks, e.g. `*E. coli*`. Both renderers use the resulting alternating plain and italic `factoid_parts`. The `factoid` field remains plain text.
 - Rebuild the app after changing `public/data/genomes.json`.
 
 ## Local files

@@ -4,14 +4,14 @@ GCF_001457635.1,Streptococcus pneumoniae,Encapsulated bacterium associated with 
 GCF_009734005.1,Enterococcus faecium,"Often found in the gut, this species can also cause hospital infections.",Enterococcus faecium,
 GCF_013372105.1,Campylobacter armoricus,"First described from surface water and human stool samples in Brittany, France.",Campylobacter armoricus,
 GCF_000006765.1,Pseudomonas aeruginosa PAO1,Opportunistic pathogen and model strain for studying biofilms and antibiotic resistance.,Pseudomonas aeruginosa,
-GCF_007035805.1,Enterobacter asburiae,Member of the Enterobacter cloacae complex; can be an opportunistic pathogen.,Enterobacter asburiae,
+GCF_007035805.1,Enterobacter asburiae,Member of the *Enterobacter cloacae* complex; can be an opportunistic pathogen.,Enterobacter asburiae,
 GCF_009035845.1,Acinetobacter baumannii,This species can persist on surfaces. Some strains resist several antibiotics.,Acinetobacter baumannii,
 GCF_013030075.1,Neisseria gonorrhoeae,Causative agent of gonorrhea; a human-specific pathogen.,Neisseria gonorrhoeae,
-GCF_000008865.2,Escherichia coli O157:H7 str. Sakai,Shiga toxin–producing E. coli associated with severe foodborne illness.,Escherichia coli,O157:H7 Sakai
+GCF_000008865.2,Escherichia coli O157:H7 str. Sakai,Shiga toxin–producing *E. coli* associated with severe foodborne illness.,Escherichia coli,O157:H7 Sakai
 GCF_000240185.1,Klebsiella pneumoniae subsp. pneumoniae HS11286,Opportunistic pathogen associated with pneumonia and bloodstream infections.,Klebsiella pneumoniae,
 GCF_022354085.1,Shigella dysenteriae,Pathogen that causes bacillary dysentery; highly infectious.,Shigella dysenteriae,
 GCF_020736045.1,Haemophilus influenzae,Human respiratory tract bacterium that can cause invasive disease in some strains.,Haemophilus influenzae,
-GCF_000006945.2,Salmonella enterica subsp. enterica serovar Typhimurium str. LT2,Model strain for studying Salmonella pathogenesis and metabolism.,Salmonella enterica,Typhimurium LT2
+GCF_000006945.2,Salmonella enterica subsp. enterica serovar Typhimurium str. LT2,Model strain for studying *Salmonella* pathogenesis and metabolism.,Salmonella enterica,Typhimurium LT2
 GCF_000009045.1,Bacillus subtilis subsp. subtilis str. 168,Gram-positive soil bacterium widely used as a model organism for studying sporulation and gene regulation.,Bacillus subtilis,
 GCF_000009205.2,Clostridioides difficile 630,Anaerobic spore-forming bacterium that causes antibiotic-associated diarrhea and colitis.,Clostridioides difficile,
 GCF_000005845.2,Escherichia coli str. K-12 substr. MG1655,Non-pathogenic laboratory strain that is one of the most extensively studied organisms in biology.,Escherichia coli,
@@ -33,7 +33,7 @@ GCF_000027305.1,Haemophilus influenzae Rd KW20,"In 1995, Rd became the first fre
 GCF_000018225.1,Rickettsia rickettsii str. 'Sheila Smith',Tick-borne intracellular pathogen causing Rocky Mountain spotted fever.,Rickettsia rickettsii,
 GCF_000007765.1,Coxiella burnetii RSA 493,Highly infectious intracellular pathogen that causes Q fever.,Coxiella burnetii,RSA 493
 GCF_000013465.1,Staphylococcus aureus subsp. aureus USA300_FPR3757,Community-associated MRSA strain linked to severe skin infections.,Staphylococcus aureus,USA300 FPR3757
-GCF_019048245.1,Enterobacter hormaechei,"Part of the Enterobacter cloacae complex, this species can cause bloodstream infections.",Enterobacter hormaechei,
+GCF_019048245.1,Enterobacter hormaechei,"Part of the *Enterobacter cloacae* complex, this species can cause bloodstream infections.",Enterobacter hormaechei,
 GCF_006094375.1,Staphylococcus epidermidis,This common skin resident can cause bloodstream infections linked to catheters.,Staphylococcus epidermidis,
 GCF_019048645.1,Streptococcus mutans,"In dental plaque, this bacterium turns sugars into acids that damage tooth enamel.",Streptococcus mutans,
 GCF_006094455.1,Morganella morganii subsp. morganii,This gut resident can cause wound infections and urinary tract infections.,Morganella morganii,

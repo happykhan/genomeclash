@@ -10,7 +10,7 @@ export default function HowToPlayPage() {
       </p>
       <p>
         First to 10 points wins. Take turns choosing one of nine stats before revealing your cards. Higher values
-        win, except for release dates: the oldest wins. A missing value (N/A) loses to any known value.
+        win, except for GenBank releases: the oldest wins. A missing value (N/A) loses to any known value.
       </p>
       <h2 className="howto-heading">Solo</h2>
       <p>

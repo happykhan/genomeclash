@@ -10,6 +10,7 @@ const display = Space_Grotesk({
 const body = IBM_Plex_Serif({
   subsets: ["latin"],
   variable: "--font-body",
+  style: ["normal", "italic"],
   weight: ["400", "500", "600"],
 });
 

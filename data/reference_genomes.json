@@ -14,7 +14,9 @@
     "bioproject": "PRJNA237",
     "biosample": null,
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "CP000253",
+    "genbank_release_date": "2006-02-13"
   },
   {
     "gram_stain": "Gram-positive",
@@ -31,7 +33,9 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA2479568",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "LN831051",
+    "genbank_release_date": "2015-03-22"
   },
   {
     "gram_stain": "Gram-positive",
@@ -48,7 +52,9 @@
     "bioproject": "PRJNA520784",
     "biosample": "SAMN10867607",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "CP038996",
+    "genbank_release_date": "2020-02-03"
   },
   {
     "gram_stain": "Gram-negative",
@@ -65,7 +71,9 @@
     "bioproject": "PRJNA633568",
     "biosample": "SAMN14886864",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "CP053825",
+    "genbank_release_date": "2020-06-24"
   },
   {
     "gram_stain": "Gram-negative",
@@ -82,7 +90,9 @@
     "bioproject": "PRJNA331",
     "biosample": null,
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AE004091",
+    "genbank_release_date": "2000-05-16"
   },
   {
     "gram_stain": "Gram-negative",
@@ -99,7 +109,9 @@
     "bioproject": "PRJDB8163",
     "biosample": "SAMD00166968",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AP019630",
+    "genbank_release_date": "2019-05-15"
   },
   {
     "gram_stain": "Gram-negative",
@@ -116,7 +128,9 @@
     "bioproject": "PRJNA557095",
     "biosample": "SAMN12389466",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP045110",
+    "genbank_release_date": "2019-10-16"
   },
   {
     "gram_stain": "Gram-negative",
@@ -133,7 +147,9 @@
     "bioproject": "PRJDB9563",
     "biosample": "SAMD00217348",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "AP023069",
+    "genbank_release_date": "2020-05-02"
   },
   {
     "gram_stain": "Gram-negative",
@@ -150,7 +166,9 @@
     "bioproject": "PRJNA226",
     "biosample": "SAMN01911278",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "BA000007",
+    "genbank_release_date": "2001-03-07"
   },
   {
     "gram_stain": "Gram-negative",
@@ -167,7 +185,9 @@
     "bioproject": "PRJNA78789",
     "biosample": "SAMN02602959",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP003200",
+    "genbank_release_date": "2011-12-21"
   },
   {
     "gram_stain": "Gram-negative",
@@ -184,7 +204,9 @@
     "bioproject": "PRJNA603241",
     "biosample": "SAMN13925583",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "CP055055",
+    "genbank_release_date": "2022-02-22"
   },
   {
     "gram_stain": "Gram-negative",
@@ -201,7 +223,9 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN22091657",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "CP085952",
+    "genbank_release_date": "2021-11-03"
   },
   {
     "gram_stain": "Gram-negative",
@@ -218,7 +242,10 @@
     "bioproject": "PRJNA241",
     "biosample": "SAMN02604315",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AE006468",
+    "genbank_release_date": "2001-10-25",
+    "genbank_sections": "AE008693.1\u2013AE008916.1"
   },
   {
     "gram_stain": "Gram-positive",
@@ -235,7 +262,9 @@
     "bioproject": "PRJNA76",
     "biosample": "SAMEA3138188",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AL009126",
+    "genbank_release_date": "2002-07-18"
   },
   {
     "gram_stain": "Gram-positive",
@@ -252,7 +281,9 @@
     "bioproject": "PRJNA78",
     "biosample": "SAMEA1705932",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AM180355",
+    "genbank_release_date": "2006-06-27"
   },
   {
     "gram_stain": "Gram-negative",
@@ -269,7 +300,9 @@
     "bioproject": "PRJNA225",
     "biosample": "SAMN02604091",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "U00096",
+    "genbank_release_date": "1998-10-13"
   },
   {
     "gram_stain": "Gram-negative",
@@ -286,7 +319,9 @@
     "bioproject": "PRJNA36",
     "biosample": "SAMN02603969",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AE003852, AE003853",
+    "genbank_release_date": "2000-06-14"
   },
   {
     "gram_stain": "Gram-negative",
@@ -303,7 +338,9 @@
     "bioproject": "PRJNA233",
     "biosample": "SAMN02603995",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AE000511",
+    "genbank_release_date": "1997-08-06"
   },
   {
     "gram_stain": "Gram-negative",
@@ -320,7 +357,9 @@
     "bioproject": "PRJNA46",
     "biosample": "SAMEA1705957",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "CR626927",
+    "genbank_release_date": "2005-03-03"
   },
   {
     "gram_stain": "Acid-fast",
@@ -337,7 +376,9 @@
     "bioproject": "PRJNA224",
     "biosample": "SAMEA3138326",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AL123456",
+    "genbank_release_date": "2002-07-18"
   },
   {
     "gram_stain": "Gram-negative",
@@ -354,7 +395,9 @@
     "bioproject": "PRJNA57",
     "biosample": "SAMEA3138319",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "BX571963",
+    "genbank_release_date": "2003-12-09"
   },
   {
     "gram_stain": "Gram-positive",
@@ -371,7 +414,9 @@
     "bioproject": "PRJNA242",
     "biosample": "SAMEA1705940",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AL645882",
+    "genbank_release_date": "2002-07-18"
   },
   {
     "gram_stain": "Gram-negative",
@@ -388,7 +433,9 @@
     "bioproject": "PRJNA45",
     "biosample": null,
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "AE001273",
+    "genbank_release_date": "1998-05-20"
   },
   {
     "gram_stain": "No cell wall",
@@ -405,7 +452,9 @@
     "bioproject": "PRJNA97",
     "biosample": "SAMN02603983",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "L43967",
+    "genbank_release_date": "1995-10-30"
   },
   {
     "gram_stain": "Gram-negative",
@@ -422,7 +471,10 @@
     "bioproject": "PRJNA34",
     "biosample": "SAMEA1705942",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "AL590842",
+    "genbank_release_date": "2001-10-04",
+    "genbank_sections": "AJ414141.1\u2013AJ414160.1"
   },
   {
     "gram_stain": "Gram-positive",
@@ -439,7 +491,9 @@
     "bioproject": "PRJNA276",
     "biosample": "SAMEA3138329",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AL591824",
+    "genbank_release_date": "2002-07-18"
   },
   {
     "gram_stain": "Gram-negative",
@@ -456,7 +510,9 @@
     "bioproject": "PRJNA22",
     "biosample": "SAMN02603156",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AE017354",
+    "genbank_release_date": "2004-09-24"
   },
   {
     "gram_stain": "Gram-negative",
@@ -473,7 +529,10 @@
     "bioproject": "PRJNA8",
     "biosample": null,
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AL111168",
+    "genbank_release_date": "2000-02-10",
+    "genbank_sections": "AL139074.2\u2013AL139079.2"
   },
   {
     "gram_stain": "Gram-negative",
@@ -490,7 +549,9 @@
     "bioproject": "PRJNA408",
     "biosample": "SAMN02604096",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AE014073",
+    "genbank_release_date": "2003-04-22"
   },
   {
     "gram_stain": "Gram-positive",
@@ -507,7 +568,9 @@
     "bioproject": "PRJNA29859",
     "biosample": "SAMN02603540",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "CP001581",
+    "genbank_release_date": "2009-04-15"
   },
   {
     "gram_stain": "Gram-negative",
@@ -524,7 +587,9 @@
     "bioproject": "PRJNA219",
     "biosample": "SAMN02603991",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "L42023",
+    "genbank_release_date": "1995-07-25"
   },
   {
     "gram_stain": "Gram-negative",
@@ -541,7 +606,9 @@
     "bioproject": "PRJNA9636",
     "biosample": "SAMN02603386",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "CP000848",
+    "genbank_release_date": "2007-10-02"
   },
   {
     "gram_stain": "Gram-negative",
@@ -558,7 +625,9 @@
     "bioproject": "PRJNA41",
     "biosample": "SAMN02603970",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "AE016828",
+    "genbank_release_date": "2003-04-04"
   },
   {
     "gram_stain": "Gram-positive",
@@ -575,7 +644,9 @@
     "bioproject": "PRJNA16313",
     "biosample": "SAMN02604150",
     "who_priority": true,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP000255",
+    "genbank_release_date": "2006-02-10"
   },
   {
     "gram_stain": "Gram-negative",
@@ -592,7 +663,9 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN16357575",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP077308",
+    "genbank_release_date": "2021-06-28"
   },
   {
     "gram_stain": "Gram-positive",
@@ -609,7 +682,9 @@
     "bioproject": "PRJNA515334",
     "biosample": "SAMN10738425",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP035288",
+    "genbank_release_date": "2019-06-06"
   },
   {
     "gram_stain": "Gram-positive",
@@ -626,7 +701,9 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN16357600",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "CP077404",
+    "genbank_release_date": "2021-06-28"
   },
   {
     "gram_stain": "Gram-negative",
@@ -643,7 +720,9 @@
     "bioproject": "PRJNA513394",
     "biosample": "SAMN10712293",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "CP034944",
+    "genbank_release_date": "2019-06-06"
   },
   {
     "gram_stain": "Gram-negative",
@@ -660,7 +739,9 @@
     "bioproject": "PRJDA19051",
     "biosample": "SAMD00060922",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "AP009380",
+    "genbank_release_date": "2008-05-21"
   },
   {
     "gram_stain": "Gram-positive",
@@ -677,7 +758,9 @@
     "bioproject": "PRJDB8042",
     "biosample": "SAMD00169823",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "AP019723",
+    "genbank_release_date": "2019-06-12"
   },
   {
     "gram_stain": "Gram-positive",
@@ -694,7 +777,9 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA3614267",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "LR134283",
+    "genbank_release_date": "2018-12-19"
   },
   {
     "gram_stain": "Gram-positive",
@@ -711,7 +796,9 @@
     "bioproject": "PRJNA15596",
     "biosample": "SAMD00061076",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AP008934",
+    "genbank_release_date": "2005-08-11"
   },
   {
     "gram_stain": "Gram-negative",
@@ -728,7 +815,9 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA4076728",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "LS483445",
+    "genbank_release_date": "2018-06-17"
   },
   {
     "gram_stain": "Gram-negative",
@@ -745,7 +834,9 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA4076727",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "LS483426",
+    "genbank_release_date": "2018-06-17"
   },
   {
     "gram_stain": "Gram-negative",
@@ -762,7 +853,9 @@
     "bioproject": "PRJNA981493",
     "biosample": "SAMN35676739",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP127881",
+    "genbank_release_date": "2023-06-20"
   },
   {
     "gram_stain": "Gram-positive",
@@ -779,7 +872,9 @@
     "bioproject": "PRJEB6403",
     "biosample": "SAMEA3594357",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "LS483338",
+    "genbank_release_date": "2018-06-17"
   },
   {
     "gram_stain": "Gram-negative",
@@ -796,7 +891,9 @@
     "bioproject": "PRJNA759338",
     "biosample": "SAMN21163376",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP104290",
+    "genbank_release_date": "2022-09-12"
   },
   {
     "gram_stain": "Gram-negative",
@@ -813,7 +910,9 @@
     "bioproject": "PRJNA12624",
     "biosample": "SAMEA1705945",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AM942759",
+    "genbank_release_date": "2008-04-02"
   },
   {
     "gram_stain": "Gram-negative",
@@ -830,7 +929,9 @@
     "bioproject": "PRJNA704481",
     "biosample": "SAMN18042968",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "CP071093",
+    "genbank_release_date": "2021-08-11"
   },
   {
     "gram_stain": "Gram-positive",
@@ -847,7 +948,9 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN03996285",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP014022",
+    "genbank_release_date": "2016-02-11"
   },
   {
     "gram_stain": "Gram-positive",
@@ -864,7 +967,9 @@
     "bioproject": "PRJNA231221",
     "biosample": "SAMN16357284",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "CP068158",
+    "genbank_release_date": "2021-01-20"
   },
   {
     "gram_stain": "Gram-positive",
@@ -881,7 +986,9 @@
     "bioproject": "PRJNA957798",
     "biosample": "SAMN34266293",
     "who_priority": false,
-    "deck": 3
+    "deck": 3,
+    "genbank_accession": "CP124548",
+    "genbank_release_date": "2023-06-12"
   },
   {
     "gram_stain": "Gram-positive",
@@ -898,7 +1005,9 @@
     "bioproject": "PRJNA70",
     "biosample": "SAMN02603978",
     "who_priority": false,
-    "deck": 1
+    "deck": 1,
+    "genbank_accession": "AE016830",
+    "genbank_release_date": "2003-03-28"
   },
   {
     "gram_stain": "Gram-positive",
@@ -915,6 +1024,8 @@
     "bioproject": "PRJNA330",
     "biosample": "SAMN02604013",
     "who_priority": false,
-    "deck": 2
+    "deck": 2,
+    "genbank_accession": "AE009948",
+    "genbank_release_date": "2002-08-28"
   }
 ]

@@ -32,8 +32,8 @@ export const stats = {
     "Ribosomal RNA forms the core of the ribosome, where proteins are made. This counts individual ribosomal RNA genes per million DNA base pairs.",
   ],
   release_date: [
-    "Release date",
-    "When this reference assembly was released to the public. This date tells you about the data, not the age of the species.",
+    "GenBank release",
+    "When the complete chromosome sequence first appeared in GenBank, including releases in sections. Plasmids and later revisions don’t count. The paper may have appeared on a different date.",
   ],
 };
 export type Stat = keyof typeof stats;
@@ -46,10 +46,13 @@ export type Card = Record<Stat, number | string | null> & {
   strain?: string | null;
   display_strain_name?: string | null;
   assembly_accession: string;
+  genbank_accession?: string | null;
+  genbank_sections?: string;
   gram_stain?: string | null;
   phylum?: string | null;
   who_priority?: boolean | string | null;
   factoid?: string | null;
+  factoid_parts?: string[];
 };
 // An ANI match can identify a related species instead of the deposited organism.
 export const nameOf = (c: Card) => c.display_species || c.species;

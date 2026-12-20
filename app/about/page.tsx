@@ -4,7 +4,9 @@ export default function AboutPage() {
       <h1>About Genome Clash</h1>
       <p>
         Genome Clash is an educational card game. Each card represents one bacterial strain.
-        The accession beneath its name identifies the exact genome assembly used for its stats.
+        The accession beneath its name identifies the assembly used for the sequence statistics.
+        The date comes from the original GenBank chromosome record, including earlier releases
+        in sections. Tap GenBank release to see the source accession.
       </p>
       <p>
         This edition uses a snapshot of <a href="https://www.ncbi.nlm.nih.gov/refseq/">NCBI RefSeq</a>.
@@ -36,7 +38,7 @@ export default function AboutPage() {
         <ul>
           <li>Play solo, on two phones or with the print-and-play deck.</li>
           <li>Each player draws one card; one player chooses a stat to compare.</li>
-          <li>Higher value wins, except the oldest release date wins. Ties score no points.</li>
+          <li>Higher value wins, except the oldest GenBank release wins. Ties score no points.</li>
           <li>Winner scores 1 point; both players draw new cards.</li>
           <li>N/A counts as the lowest value. First to 10 points wins.</li>
         </ul>

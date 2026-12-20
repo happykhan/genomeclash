@@ -23,7 +23,7 @@ import {
 type Session = { mode: Mode; solo: Match; pair: Match; undo?: Match };
 const storageKey = "genome-clash-v1";
 const storageFor = (n: number) => n ? `${storageKey}-deck-${n}` : storageKey;
-const versionFor = (n: number) => `${keys.join(",")}:${decks[n].map(c => c.assembly_accession).join(",")}`;
+const versionFor = (n: number) => `genbank:${keys.join(",")}:${decks[n].map(c => c.assembly_accession).join(",")}`;
 
 function valid(m: Match, mode: Mode, size: number) {
   return (
@@ -42,6 +42,11 @@ function load(n: number): Session {
   const version = versionFor(n);
   try {
     const saved = JSON.parse(localStorage.getItem(storageFor(n)) || "null");
+    if (saved?.solo && `genbank:${saved.version}` === version) {
+      // A completed round was scored using the old assembly dates.
+      if (saved.solo.stat === "release_date") delete saved.solo.stat;
+      saved.version = version;
+    }
     // The original 34 cards retain their indices. Finish the current draw pile
     // before shuffling in the expansion.
     const original = decks[0].slice(0, 34).filter(c => !n || c.deck === n)
@@ -55,7 +60,7 @@ function load(n: number): Session {
       saved.version = version;
     }
     if (!n && saved?.solo && [original, `${keys.join(",")}:${original}`].includes(saved.version)) {
-      if (saved.version === original) delete saved.solo.stat;
+      if (saved.version === original || saved.solo.stat === "release_date") delete saved.solo.stat;
       saved.version = version;
     }
     if (

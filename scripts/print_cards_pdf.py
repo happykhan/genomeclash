@@ -9,14 +9,17 @@ from dataclasses import dataclass
 import math
 from pathlib import Path
 from typing import List, Sequence
+from xml.sax.saxutils import escape
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch, mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
+from reportlab.platypus import Paragraph
 
 CARD_WIDTH = 2.5 * inch
 CARD_HEIGHT = 3.5 * inch
@@ -63,7 +66,7 @@ class GenomeRow:
     rrna_per_mb: float
     gc_content_pct: float
     release_date: str | None
-    factoid: str | None
+    factoid_parts: list[str]
 
 
 METRICS = [
@@ -75,7 +78,7 @@ METRICS = [
     ("Pseudogenes", "pseudogenes"),
     ("tRNA genes/Mb", "trna_per_mb"),
     ("rRNA genes/Mb", "rrna_per_mb"),
-    ("Release date · oldest wins", "release_date"),
+    ("GenBank release · oldest", "release_date"),
 ]
 
 
@@ -103,27 +106,10 @@ def load_rows(path: Path) -> List[GenomeRow]:
                 rrna_per_mb=float(row["rrna_per_mb"]),
                 gc_content_pct=float(row["gc_content_pct"]),
                 release_date=row["release_date"],
-                factoid=row.get("factoid"),
+                factoid_parts=row.get("factoid_parts") or [row.get("factoid") or "Factoid coming soon."],
             )
         )
     return rows
-
-
-def wrap_text(text: str, font: str, size: float, max_width: float) -> List[str]:
-    words = text.split()
-    lines: List[str] = []
-    current = []
-    for word in words:
-        candidate = " ".join(current + [word])
-        if stringWidth(candidate, font, size) <= max_width:
-            current.append(word)
-        else:
-            if current:
-                lines.append(" ".join(current))
-            current = [word]
-    if current:
-        lines.append(" ".join(current))
-    return lines
 
 
 def draw_italic_line(c: canvas.Canvas, x: float, y: float, text: str, font: str, size: float) -> None:
@@ -340,17 +326,18 @@ def draw_card(c: canvas.Canvas, x: float, y: float, row: GenomeRow) -> None:
         fill=1,
     )
 
-    factoid_text = row.factoid or "Factoid coming soon."
-    c.setFillColor(ink)
-    c.setFont(FONT_BODY, 8.2)
+    markup = "".join(
+        f"<i>{escape(part)}</i>" if i % 2 else escape(part)
+        for i, part in enumerate(row.factoid_parts)
+    )
+    paragraph = Paragraph(markup, ParagraphStyle(
+        "Factoid", fontName=FONT_BODY, fontSize=8.2, leading=10, textColor=ink
+    ))
     width = CARD_WIDTH - 2 * padding - 8
-    lines = wrap_text(factoid_text, FONT_BODY, 8.2, width)
-    if len(lines) > 4 or any(stringWidth(line, FONT_BODY, 8.2) > width for line in lines):
+    _, height = paragraph.wrap(width, factoid_height)
+    if height > factoid_height - 4:
         raise ValueError(f"Factoid too long for {row.assembly_accession}")
-    text_y = factoid_y + (factoid_height + (len(lines) - 1) * 10) / 2 - 3
-    for line in lines:
-        c.drawString(x + padding + 4, text_y, line)
-        text_y -= 10
+    paragraph.drawOn(c, x + padding + 4, factoid_y + (factoid_height - height) / 2)
 
 
 def draw_card_back(c: canvas.Canvas, x: float, y: float) -> None:
@@ -508,6 +495,7 @@ def register_fonts() -> None:
     pdfmetrics.registerFont(TTFont(FONT_BODY, str(BODY_REGULAR)))
     pdfmetrics.registerFont(TTFont(FONT_BODY_SEMIBOLD, str(BODY_SEMIBOLD)))
     pdfmetrics.registerFont(TTFont(FONT_BODY_ITALIC, str(BODY_ITALIC)))
+    pdfmetrics.registerFontFamily(FONT_BODY, normal=FONT_BODY, italic=FONT_BODY_ITALIC)
 
 
 def main() -> int:

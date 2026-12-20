@@ -128,7 +128,7 @@ export default function Deck() {
               <i>{deckLabel(a)}</i> vs <i>{deckLabel(other.card)}</i>
             </h2>
             <table>
-              <caption>Winning values are bold and marked ✓. Oldest release date wins.</caption>
+              <caption>Winning values are bold and marked ✓. Oldest GenBank release wins.</caption>
               <thead>
                 <tr>
                   <th>Stat</th>

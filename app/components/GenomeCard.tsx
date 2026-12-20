@@ -21,6 +21,9 @@ export default function GenomeCard({
       ? "negative"
       : "neutral";
   const strain = card.display_strain_name || card.strain;
+  const factoid = card.factoid_parts?.map((part, i) =>
+    i % 2 ? <i key={i}>{part}</i> : part
+  ) ?? card.factoid;
   return (
     <article className="card" aria-label={nameOf(card)}>
       <div className={`card-frame gram-${group}`}>
@@ -66,10 +69,10 @@ export default function GenomeCard({
         </div>
         {card.factoid && (
           <>
-            <div className="card-factoid">{card.factoid}</div>
+            <div className="card-factoid">{factoid}</div>
             <details key={card.assembly_accession} className="compact-fact">
               <summary>Card fact</summary>
-              {card.factoid}
+              {factoid}
             </details>
           </>
         )}
@@ -77,6 +80,12 @@ export default function GenomeCard({
       <dialog ref={dialog} aria-labelledby="definition">
         <h2 id="definition">{stats[key][0]}</h2>
         <p>{stats[key][1]}</p>
+        {key === "release_date" && card.genbank_accession && (
+          <p>
+            GenBank: {card.genbank_accession}
+            {card.genbank_sections && ` (original sections: ${card.genbank_sections})`}
+          </p>
+        )}
         <p>
           <i>{nameOf(card)}</i>: <strong>{display(card, key)}</strong>
         </p>

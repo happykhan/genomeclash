@@ -295,7 +295,9 @@ def assemble_metrics(
         annotation["pseudogenes"] = meta.pseudogenes
 
     curated = curation.get(accession, {})
-    factoid = curated.get("factoid", "")
+    parts = curated.get("factoid", "").split("*")
+    if len(parts) % 2 == 0:
+        raise ValueError(f"Unpaired italic marker in factoid for {accession}")
     display_species = curated.get("display_species", "")
     display_strain_name = curated.get("display_strain_name", "")
 
@@ -304,7 +306,7 @@ def assemble_metrics(
         "assembly_accession": accession,
         "taxonomy_id": meta.taxonomy_id if meta else None,
         "assembly_level": meta.assembly_level if meta else None,
-        "release_date": meta.release_date if meta else None,
+        "assembly_release_date": meta.release_date if meta else None,
         "strain": meta.strain if meta else None,
         "species_ani": meta.species_ani if meta else None,
         "display_species": display_species or None,
@@ -312,7 +314,8 @@ def assemble_metrics(
         "genome_size_mb": round(genome_size_mb, 2),
         **annotation,
         "gc_content_pct": round(gc_content_pct, 2),
-        "factoid": factoid,
+        "factoid": "".join(parts),
+        **({"factoid_parts": parts} if len(parts) > 1 else {}),
     }
 
 
@@ -438,6 +441,11 @@ def main() -> int:
 
         row = assemble_metrics(assembly_dir, meta_map, curation)
         if row:
+            # Never substitute the assembly revision date for a missing original release.
+            row["release_date"] = ref_row.get("genbank_release_date") or None
+            row["genbank_accession"] = ref_row.get("genbank_accession") or None
+            if ref_row.get("genbank_sections"):
+                row["genbank_sections"] = ref_row["genbank_sections"]
             if "taxid_input" in ref_row and "taxid_input" not in row:
                 row["taxid_input"] = ref_row.get("taxid_input")
             if "phylum" in ref_row:
